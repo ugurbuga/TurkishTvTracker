@@ -1,0 +1,54 @@
+# Gradle & Build outputs
+.gradle/
+**/build/
+build/
+.kotlin/
+kotlin-js-store/
+
+# IDE & Editor files
+.idea/
+*.iml
+*.iws
+*.ipr
+.navigation/
+out/
+.artifacts/
+
+# Agents & Internal Documentation
+AGENTS.md
+docs/
+
+# Android / SDK
+local.properties
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+
+# macOS / OS generated
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Xcode & iOS
+xcuserdata/
+*.xcodeproj/*
+!*.xcodeproj/project.pbxproj
+!*.xcodeproj/xcshareddata/
+!*.xcodeproj/project.xcworkspace/
+!*.xcworkspace/contents.xcworkspacedata
+**/xcshareddata/WorkspaceSettings.xcsettings
+
+# JS / Web
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Logs
+*.log
