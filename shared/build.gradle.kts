@@ -105,7 +105,7 @@ kotlin {
 
 dependencies {
     androidRuntimeClasspath(libs.compose.uiTooling)
-    add("kspCommonMainMetadata", "io.github.ugurbuga:previo-processor:1.0.0-alpha12")
+    add("kspCommonMainMetadata", libs.previo.processor.get().toString())
 }
 
 tasks.matching { it.name.startsWith("ksp") && it.name != "kspCommonMainKotlinMetadata" }.configureEach {
