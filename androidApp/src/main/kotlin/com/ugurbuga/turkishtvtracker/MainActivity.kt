@@ -19,7 +19,7 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-@Preview
+@Preview(name = "[App] [1] [AndroidApp] [Default]")
 @Composable
 fun AppAndroidPreview() {
     App()

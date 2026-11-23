@@ -173,7 +173,7 @@ fun NewsCard(
 
 
 
-@Preview
+@Preview(name = "[Components] [1] [NewsCard] [Light Mode]")
 @Composable
 fun NewsCardLightPreview() {
     TvTrackerTheme(darkTheme = false) {
@@ -191,7 +191,7 @@ fun NewsCardLightPreview() {
     }
 }
 
-@Preview
+@Preview(name = "[Components] [2] [NewsCard] [Dark Mode]")
 @Composable
 fun NewsCardDarkPreview() {
     TvTrackerTheme(darkTheme = true) {

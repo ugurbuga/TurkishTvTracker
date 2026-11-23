@@ -832,7 +832,7 @@ fun formatWeeklyDateRange(sundayDateStr: String): String {
     }
 }
 
-@Preview
+@Preview(name = "[Screens] [1] [RatingsScreen] [Light Mode]")
 @Composable
 fun RatingsScreenLightPreview() {
     TvTrackerTheme(darkTheme = false) {
@@ -854,7 +854,7 @@ fun RatingsScreenLightPreview() {
     }
 }
 
-@Preview
+@Preview(name = "[Screens] [2] [RatingsScreen] [Dark Mode]")
 @Composable
 fun RatingsScreenDarkPreview() {
     TvTrackerTheme(darkTheme = true) {

@@ -72,7 +72,7 @@ val NeutralLightOutlineVariant = Color(0xFFE4E4E7)  // Subtle card outline
 val CinemaCrimsonLight = Color(0xFFDC2626)
 val CinemaCrimsonDark = Color(0xFFEF4444)
 
-private val LightColorScheme = lightColorScheme(
+val LightColorScheme = lightColorScheme(
     primary = SkyBlueLight,
     onPrimary = Color.White,
     primaryContainer = SkyBlueContainerLight,
@@ -103,7 +103,7 @@ private val LightColorScheme = lightColorScheme(
     onErrorContainer = Color(0xFF991B1B),
 )
 
-private val DarkColorScheme = darkColorScheme(
+val DarkColorScheme = darkColorScheme(
     primary = SkyBlueDark,
     onPrimary = Color(0xFF082F49),
     primaryContainer = SkyBlueContainerDark,
@@ -154,12 +154,9 @@ val AppShapes = Shapes(
 )
 
 @Composable
-fun TvTrackerTheme(
-    darkTheme: Boolean = isSystemInDarkTheme(),
-    content: @Composable () -> Unit
-) {
+fun rememberTvTrackerTypography(): Typography {
     val fontFamily = getAppFontFamily()
-    val typography = remember(fontFamily) {
+    return remember(fontFamily) {
         Typography(
             displayLarge = TextStyle(
                 fontFamily = fontFamily,
@@ -262,7 +259,14 @@ fun TvTrackerTheme(
             ),
         )
     }
+}
 
+@Composable
+fun TvTrackerTheme(
+    darkTheme: Boolean = isSystemInDarkTheme(),
+    content: @Composable () -> Unit
+) {
+    val typography = rememberTvTrackerTypography()
     val colorScheme = if (darkTheme) DarkColorScheme else LightColorScheme
 
     androidx.compose.runtime.CompositionLocalProvider(

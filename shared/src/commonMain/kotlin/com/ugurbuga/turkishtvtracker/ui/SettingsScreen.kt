@@ -24,16 +24,15 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
 import com.ugurbuga.turkishtvtracker.domain.AppTabId
 import com.ugurbuga.turkishtvtracker.domain.ThemeOption
 import com.ugurbuga.turkishtvtracker.domain.UserSettings
 import com.ugurbuga.turkishtvtracker.ui.theme.TvTrackerTheme
 import com.ugurbuga.turkishtvtracker.util.isDebug
-import kotlin.math.roundToInt
 import org.jetbrains.compose.resources.stringResource
 import turkishtvtracker.shared.generated.resources.*
+import com.ugurbuga.previo.runtime.GeneratedPreviewRegistry
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -49,6 +48,7 @@ fun SettingsScreen(
     onReorderTabs: (List<AppTabId>) -> Unit = {},
     onResetDefaults: () -> Unit,
     onOpenNetworkInspector: () -> Unit = {},
+    onOpenPrevioCatalog: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     var draggingTabId by remember { mutableStateOf<AppTabId?>(null) }
@@ -284,6 +284,75 @@ fun SettingsScreen(
                             ) {
                                 Text(
                                     text = stringResource(Res.string.open_network_inspector),
+                                    style = MaterialTheme.typography.labelMedium,
+                                    fontWeight = FontWeight.Bold
+                                )
+                            }
+                        }
+                    }
+
+                    // Previo Component Catalog Card
+                    Surface(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clickable(onClick = onOpenPrevioCatalog),
+                        shape = RoundedCornerShape(4.dp),
+                        color = MaterialTheme.colorScheme.surfaceContainer,
+                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f)),
+                        shadowElevation = 1.dp
+                    ) {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(14.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.SpaceBetween
+                        ) {
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                                modifier = Modifier.weight(1f)
+                            ) {
+                                Surface(
+                                    color = MaterialTheme.colorScheme.secondaryContainer,
+                                    shape = RoundedCornerShape(4.dp),
+                                    modifier = Modifier.size(40.dp)
+                                ) {
+                                    Box(contentAlignment = Alignment.Center, modifier = Modifier.fillMaxSize()) {
+                                        Icon(
+                                            imageVector = Icons.Filled.GridView,
+                                            contentDescription = "Previo Component Catalog",
+                                            tint = MaterialTheme.colorScheme.secondary,
+                                            modifier = Modifier.size(22.dp)
+                                        )
+                                    }
+                                }
+
+                                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                                    Text(
+                                        text = "Previo Component Catalog",
+                                        style = MaterialTheme.typography.titleSmall,
+                                        fontWeight = FontWeight.Bold,
+                                        color = MaterialTheme.colorScheme.onSurface
+                                    )
+                                    Text(
+                                        text = "Bileşen kataloğunu ve preview'ları inceleyin",
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
+                                }
+                            }
+
+                            Button(
+                                onClick = onOpenPrevioCatalog,
+                                shape = RoundedCornerShape(4.dp),
+                                colors = ButtonDefaults.buttonColors(
+                                    containerColor = MaterialTheme.colorScheme.secondary
+                                ),
+                                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp)
+                            ) {
+                                Text(
+                                    text = "Kataloğu Aç",
                                     style = MaterialTheme.typography.labelMedium,
                                     fontWeight = FontWeight.Bold
                                 )
@@ -606,7 +675,7 @@ fun ReorderableTabCard(
     }
 }
 
-@Preview
+@Preview(name = "[Screens] [1] [SettingsScreen] [Light Mode]")
 @Composable
 fun SettingsScreenLightPreview() {
     TvTrackerTheme(darkTheme = false) {
@@ -622,7 +691,7 @@ fun SettingsScreenLightPreview() {
     }
 }
 
-@Preview
+@Preview(name = "[Screens] [2] [SettingsScreen] [Dark Mode]")
 @Composable
 fun SettingsScreenDarkPreview() {
     TvTrackerTheme(darkTheme = true) {

@@ -85,7 +85,7 @@ fun DateHeader(
     }
 }
 
-@Preview
+@Preview(name = "[Components] [1] [DateHeader] [Light Mode]")
 @Composable
 fun DateHeaderLightPreview() {
     TvTrackerTheme(darkTheme = false) {
@@ -108,7 +108,7 @@ fun DateHeaderLightPreview() {
     }
 }
 
-@Preview
+@Preview(name = "[Components] [2] [DateHeader] [Dark Mode]")
 @Composable
 fun DateHeaderDarkPreview() {
     TvTrackerTheme(darkTheme = true) {

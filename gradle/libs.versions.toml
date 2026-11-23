@@ -20,7 +20,9 @@ kotlinx-datetime = "0.6.2"
 ktor = "3.1.1"
 coil = "3.1.0"
 material3 = "1.12.2"
-ksp = "2.1.20-1.0.31"
+ksp = "2.3.14"
+previo = "1.0.0-alpha12"
+inspecto = "1.0.0-alpha16"
 
 [libraries]
 kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test", version.ref = "kotlin" }
@@ -53,8 +55,10 @@ ktor-client-js = { module = "io.ktor:ktor-client-js", version.ref = "ktor" }
 coil-compose = { module = "io.coil-kt.coil3:coil-compose", version.ref = "coil" }
 coil-network-ktor3 = { module = "io.coil-kt.coil3:coil-network-ktor3", version.ref = "coil" }
 coil-svg = { module = "io.coil-kt.coil3:coil-svg", version.ref = "coil" }
-previo-runtime = { module = "com.github.ugurbuga.previo:previo-runtime", version = "1.0.0-alpha02" }
-previo-processor = { module = "com.github.ugurbuga.previo:previo-processor", version = "1.0.0-alpha02" }
+previo-runtime = { module = "io.github.ugurbuga:previo-runtime", version.ref = "previo" }
+previo-processor = { module = "io.github.ugurbuga:previo-processor", version.ref = "previo" }
+inspecto-core = { module = "io.github.ugurbuga:inspecto-core", version.ref = "inspecto" }
+inspecto-ktor = { module = "io.github.ugurbuga:inspecto-ktor", version.ref = "inspecto" }
 
 [plugins]
 androidApplication = { id = "com.android.application", version.ref = "agp" }

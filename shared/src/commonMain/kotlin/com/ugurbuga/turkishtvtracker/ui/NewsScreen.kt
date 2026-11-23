@@ -453,7 +453,7 @@ fun NewsDateHeader(
     }
 }
 
-@Preview
+@Preview(name = "[Screens] [1] [NewsScreen] [Light Mode]")
 @Composable
 fun NewsScreenLightPreview() {
     TvTrackerTheme(darkTheme = false) {
@@ -499,7 +499,7 @@ fun NewsScreenLightPreview() {
     }
 }
 
-@Preview
+@Preview(name = "[Screens] [2] [NewsScreen] [Dark Mode]")
 @Composable
 fun NewsScreenDarkPreview() {
     TvTrackerTheme(darkTheme = true) {

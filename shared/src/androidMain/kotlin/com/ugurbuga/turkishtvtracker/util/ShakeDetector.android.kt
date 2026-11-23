@@ -10,6 +10,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.platform.LocalContext
+import com.ugurbuga.inspecto.Inspecto
 import kotlin.math.sqrt
 
 @Composable
@@ -45,7 +46,7 @@ actual fun RegisterShakeDetector(onShake: () -> Unit) {
                     // 1000ms cooldown between shakes to prevent multi-triggering
                     if (now - lastShakeTime > 1000L) {
                         lastShakeTime = now
-                        com.ugurbuga.inspecto.Inspecto.launch(context)
+                        Inspecto.launch(context)
                         currentOnShake()
                     }
                 }

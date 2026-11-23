@@ -518,7 +518,7 @@ private val sampleBuHaftaYok = SeriesItem(
     status = "Bu hafta yok"
 )
 
-@Preview
+@Preview(name = "[Components] [1] [SeriesItemCard List] [Light Mode]")
 @Composable
 fun SeriesItemCardStatusesListLightPreview() {
     TvTrackerTheme(darkTheme = false) {
@@ -534,7 +534,7 @@ fun SeriesItemCardStatusesListLightPreview() {
     }
 }
 
-@Preview
+@Preview(name = "[Components] [2] [SeriesItemCard List] [Dark Mode]")
 @Composable
 fun SeriesItemCardStatusesListDarkPreview() {
     TvTrackerTheme(darkTheme = true) {
@@ -550,7 +550,7 @@ fun SeriesItemCardStatusesListDarkPreview() {
     }
 }
 
-@Preview
+@Preview(name = "[Components] [3] [SeriesItemCard Grid] [Light Mode]")
 @Composable
 fun SeriesItemCardStatusesGridLightPreview() {
     TvTrackerTheme(darkTheme = false) {
@@ -582,7 +582,7 @@ fun SeriesItemCardStatusesGridLightPreview() {
 }
 
 
-@Preview
+@Preview(name = "[Components] [4] [SeriesItemCard Grid] [Dark Mode]")
 @Composable
 fun SeriesItemCardStatusesGridDarkPreview() {
     TvTrackerTheme(darkTheme = true) {

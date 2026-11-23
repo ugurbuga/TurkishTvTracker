@@ -447,7 +447,7 @@ private fun formatNewsDateOnly(isoDate: String): String {
     return "$day $month $year"
 }
 
-@Preview
+@Preview(name = "[Screens] [1] [NewsDetailScreen] [Light Mode]")
 @Composable
 fun NewsDetailScreenLightPreview() {
     TvTrackerTheme(darkTheme = false) {
@@ -466,7 +466,7 @@ fun NewsDetailScreenLightPreview() {
     }
 }
 
-@Preview
+@Preview(name = "[Screens] [2] [NewsDetailScreen] [Dark Mode]")
 @Composable
 fun NewsDetailScreenDarkPreview() {
     TvTrackerTheme(darkTheme = true) {

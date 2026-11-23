@@ -7,6 +7,7 @@ plugins {
     alias(libs.plugins.composeMultiplatform)
     alias(libs.plugins.composeCompiler)
     alias(libs.plugins.kotlinSerialization)
+    alias(libs.plugins.ksp)
 }
 
 kotlin {
@@ -60,7 +61,9 @@ kotlin {
             api(libs.ktor.client.cio)
         }
         commonMain.dependencies {
-            api("com.github.ugurbuga.Inspecto:inspecto:1.0.0-alpha07")
+            api(libs.inspecto.core)
+            api(libs.inspecto.ktor)
+            api(libs.previo.runtime)
             api(compose.runtime)
             api(compose.foundation)
             api(compose.material3)
@@ -101,5 +104,10 @@ kotlin {
 }
 
 dependencies {
-    androidRuntimeClasspath(compose.uiTooling)
+    androidRuntimeClasspath(libs.compose.uiTooling)
+    add("kspCommonMainMetadata", "io.github.ugurbuga:previo-processor:1.0.0-alpha12")
+}
+
+tasks.matching { it.name.startsWith("ksp") && it.name != "kspCommonMainKotlinMetadata" }.configureEach {
+    dependsOn("kspCommonMainKotlinMetadata")
 }

@@ -1,6 +1,5 @@
 package com.ugurbuga.turkishtvtracker.data
 
-import com.ugurbuga.inspecto.Inspecto
 import com.ugurbuga.inspecto.InspectoKtorLogging
 import com.ugurbuga.turkishtvtracker.util.CryptoUtils
 import com.ugurbuga.turkishtvtracker.util.getCurrentLocalTimeString

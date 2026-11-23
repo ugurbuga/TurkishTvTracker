@@ -158,7 +158,7 @@ fun TvTrackerLoadingScreen(
     }
 }
 
-@Preview
+@Preview(name = "[Components] [1] [TvTrackerLoadingScreen] [Light Mode]")
 @Composable
 fun TvTrackerLoadingScreenLightPreview() {
     TvTrackerTheme(darkTheme = false) {
@@ -166,7 +166,7 @@ fun TvTrackerLoadingScreenLightPreview() {
     }
 }
 
-@Preview
+@Preview(name = "[Components] [2] [TvTrackerLoadingScreen] [Dark Mode]")
 @Composable
 fun TvTrackerLoadingScreenDarkPreview() {
     TvTrackerTheme(darkTheme = true) {

@@ -822,7 +822,7 @@ fun SeriesDetailSkeletonLoading(
     }
 }
 
-@Preview
+@Preview(name = "[Screens] [1] [SeriesDetailScreen] [Light Mode]")
 @Composable
 fun SeriesDetailScreenLightPreview() {
     TvTrackerTheme(darkTheme = false) {
@@ -842,7 +842,7 @@ fun SeriesDetailScreenLightPreview() {
     }
 }
 
-@Preview
+@Preview(name = "[Screens] [2] [SeriesDetailScreen] [Dark Mode]")
 @Composable
 fun SeriesDetailScreenDarkPreview() {
     TvTrackerTheme(darkTheme = true) {

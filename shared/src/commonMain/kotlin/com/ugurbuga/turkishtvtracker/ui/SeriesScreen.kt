@@ -380,7 +380,7 @@ fun ListViewIcon(
     }
 }
 
-@Preview
+@Preview(name = "[Screens] [1] [SeriesScreen] [Light Mode]")
 @Composable
 fun SeriesScreenLightPreview() {
     TvTrackerTheme(darkTheme = false) {
@@ -388,7 +388,7 @@ fun SeriesScreenLightPreview() {
             uiState = SeriesUiState.Success(
                 dayGroups = listOf(
                     DayGroup(
-                        date = "2026-11-09",
+                        date = "2026-10-09",
                         dayName = "Pazartesi",
                         formattedDate = "9 Kasım 2026, Pazartesi",
                         isToday = true,
@@ -415,7 +415,7 @@ fun SeriesScreenLightPreview() {
                         )
                     ),
                     DayGroup(
-                        date = "2026-11-09",
+                        date = "2026-10-08",
                         dayName = "Pazartesi",
                         formattedDate = "9 Kasım 2026, Pazartesi",
                         isToday = true,
@@ -450,7 +450,7 @@ fun SeriesScreenLightPreview() {
     }
 }
 
-@Preview
+@Preview(name = "[Screens] [2] [SeriesScreen] [Dark Mode]")
 @Composable
 fun SeriesScreenDarkPreview() {
     TvTrackerTheme(darkTheme = true) {
@@ -458,7 +458,7 @@ fun SeriesScreenDarkPreview() {
             uiState = SeriesUiState.Success(
                 dayGroups = listOf(
                     DayGroup(
-                        date = "2026-11-09",
+                        date = "2026-10-07",
                         dayName = "Pazartesi",
                         formattedDate = "9 Kasım 2026, Pazartesi",
                         isToday = true,
@@ -475,7 +475,7 @@ fun SeriesScreenDarkPreview() {
                         )
                     ),
                     DayGroup(
-                        date = "2026-11-09",
+                        date = "2026-10-06",
                         dayName = "Pazartesi",
                         formattedDate = "9 Kasım 2026, Pazartesi",
                         isToday = true,
