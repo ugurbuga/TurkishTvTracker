@@ -50,43 +50,52 @@ kotlin {
        }
     }
     sourceSets {
-        named("commonMain").configure {
+        commonMain {
             kotlin.srcDir("build/generated/ksp/metadata/commonMain/kotlin")
+            dependencies {
+                // Compose Multiplatform UI
+                api(libs.compose.runtime)
+                api(libs.compose.foundation)
+                api(libs.compose.material3)
+                api(libs.compose.material.icons.extended)
+                api(libs.compose.ui)
+                api(libs.compose.components.resources)
+                api(libs.compose.uiToolingPreview)
+
+                // Inspecto & Previo Tools
+                api(libs.inspecto.core)
+                api(libs.inspecto.ktor)
+                api(libs.previo.runtime)
+
+                // Lifecycle & State
+                api(libs.androidx.lifecycle.viewmodelCompose)
+                api(libs.androidx.lifecycle.runtimeCompose)
+                api(libs.kotlinx.serialization.json)
+                api(libs.kotlinx.datetime)
+
+                // Ktor Client
+                api(libs.ktor.client.core)
+                api(libs.ktor.client.content.negotiation)
+                api(libs.ktor.serialization.kotlinx.json)
+
+                // Coil Image Loading
+                api(libs.coil.compose)
+                api(libs.coil.network.ktor3)
+                api(libs.coil.svg)
+            }
         }
 
         androidMain.dependencies {
-            api(compose.uiTooling)
+            api(libs.compose.uiTooling)
             api(libs.compose.uiToolingPreview)
             api(libs.androidx.activity.compose)
             api(libs.ktor.client.cio)
-        }
-        commonMain.dependencies {
-            api(libs.inspecto.core)
-            api(libs.inspecto.ktor)
-            api(libs.previo.runtime)
-            api(compose.runtime)
-            api(compose.foundation)
-            api(compose.material3)
-            api(compose.materialIconsExtended)
-            api(compose.ui)
-            api(libs.compose.uiToolingPreview)
-            api(compose.components.resources)
-            api(libs.androidx.lifecycle.viewmodelCompose)
-            api(libs.androidx.lifecycle.runtimeCompose)
-            api(libs.kotlinx.serialization.json)
-            api(libs.kotlinx.datetime)
-            api(libs.ktor.client.core)
-            api(libs.ktor.client.content.negotiation)
-            api(libs.ktor.serialization.kotlinx.json)
-            api(libs.coil.compose)
-            api(libs.coil.network.ktor3)
-            api(libs.coil.svg)
         }
         iosMain.dependencies {
             api(libs.ktor.client.darwin)
         }
         jvmMain.dependencies {
-            api(compose.uiTooling)
+            api(libs.compose.uiTooling)
             api(libs.compose.uiToolingPreview)
             api(libs.ktor.client.cio)
         }
@@ -97,10 +106,15 @@ kotlin {
         commonTest.dependencies {
             implementation(libs.kotlin.test)
         }
-        getByName("androidDeviceTest").dependencies {
-            implementation(libs.androidx.testRunner)
-        }
+        //getByName("androidDeviceTest").dependencies {
+        //    implementation(libs.androidx.testRunner)
+        //}
     }
+}
+
+ksp {
+    arg("previo.enabled", "true")
+    arg("previo.collectHierarchyTree", "true")
 }
 
 dependencies {

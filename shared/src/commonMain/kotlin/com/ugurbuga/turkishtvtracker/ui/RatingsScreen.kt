@@ -44,6 +44,7 @@ import com.ugurbuga.turkishtvtracker.util.SeriesMatcher
 import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.minus
+import kotlinx.datetime.number
 import kotlinx.serialization.json.Json
 import org.jetbrains.compose.resources.stringResource
 import turkishtvtracker.shared.generated.resources.*
@@ -815,8 +816,8 @@ fun formatWeeklyDateRange(sundayDateStr: String): String {
             else -> ""
         }
 
-        val mMonth = mondayLocalDate.monthNumber
-        val sMonth = sundayLocalDate.monthNumber
+        val mMonth = mondayLocalDate.month.ordinal + 1
+        val sMonth = sundayLocalDate.month.ordinal + 1
         val mYear = mondayLocalDate.year
         val sYear = sundayLocalDate.year
 

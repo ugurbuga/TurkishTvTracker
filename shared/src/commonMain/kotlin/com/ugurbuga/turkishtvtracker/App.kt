@@ -37,8 +37,8 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import coil3.ImageLoader
 import coil3.compose.setSingletonImageLoaderFactory
 import coil3.svg.SvgDecoder
-import com.ugurbuga.inspecto.InspectOverlay
 import com.ugurbuga.inspecto.Inspecto
+import com.ugurbuga.inspecto.InspectoOverlay
 import com.ugurbuga.previo.runtime.Previo
 import com.ugurbuga.previo.runtime.PrevioConfig
 import com.ugurbuga.previo.runtime.PrevioOverlay
@@ -241,12 +241,13 @@ fun App(
                 }
             }
         }
-        InspectOverlay(fontFamily = appFontFamily) {}
+        InspectoOverlay(fontFamily = appFontFamily) {}
         PrevioOverlay(
             config = PrevioConfig(
                 title = "Previo Component Catalog",
                 typography = typography,
-                colorScheme = colorScheme
+                colorScheme = colorScheme,
+                isDarkTheme = isDarkTheme
             )
         ) {}
     }
