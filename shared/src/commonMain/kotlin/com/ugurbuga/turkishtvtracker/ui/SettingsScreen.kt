@@ -32,7 +32,6 @@ import com.ugurbuga.turkishtvtracker.ui.theme.TvTrackerTheme
 import com.ugurbuga.turkishtvtracker.util.isDebug
 import org.jetbrains.compose.resources.stringResource
 import turkishtvtracker.shared.generated.resources.*
-import com.ugurbuga.previo.runtime.GeneratedPreviewRegistry
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

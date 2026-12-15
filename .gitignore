@@ -13,6 +13,7 @@ kotlin-js-store/
 .navigation/
 out/
 .artifacts/
+shared-libs
 
 # Agents & Internal Documentation
 AGENTS.md

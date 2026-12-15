@@ -46,7 +46,7 @@ actual fun RegisterShakeDetector(onShake: () -> Unit) {
                     // 1000ms cooldown between shakes to prevent multi-triggering
                     if (now - lastShakeTime > 1000L) {
                         lastShakeTime = now
-                        Inspecto.launch(context)
+                        Inspecto.launch()
                         currentOnShake()
                     }
                 }

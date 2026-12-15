@@ -1,4 +1,17 @@
+import java.io.File
+
 rootProject.name = "TurkishTvTracker"
+
+val homeDir = System.getProperty("user.home")
+val defaultSharedLibsPath = "$homeDir/shared-libs"
+val sharedLibsPath = providers.gradleProperty("sharedLibsPath").orNull ?: defaultSharedLibsPath
+val sharedLibsDir = File(sharedLibsPath)
+val sharedLibsVersionFile = File(sharedLibsDir, "libs.versions.toml")
+val projectLibsVersionFile = file("gradle/libs.versions.toml")
+
+if (sharedLibsVersionFile.exists()) {
+    sharedLibsVersionFile.copyTo(projectLibsVersionFile, true)
+}
 
 pluginManagement {
     repositories {
@@ -51,5 +64,5 @@ include(":androidApp")
 include(":desktopApp")
 include(":shared")
 include(":webApp")
-includeBuild("../Previo")
-includeBuild("../Inspecto")
+//includeBuild("../Previo")
+//includeBuild("../Inspecto")
