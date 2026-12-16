@@ -46,25 +46,34 @@ object SeriesMatcher {
     }
 
     /**
-     * Normalizes series names by converting Turkish characters, punctuation, and number words to digits.
+     * Normalizes series names by converting Turkish characters (handling capital 'İ' and 'I'), punctuation, and number words to digits.
+     * E.g. "Altı Üstü İstanbul" -> "6ustuistanbul"
+     * E.g. "ALTI ÜSTÜ İSTANBUL" -> "6ustuistanbul"
      * E.g. "DAHA ON YEDİ" -> "daha17"
      * E.g. "DAHA 17" -> "daha17"
      * E.g. "ÜÇ KIZ KARDEŞ" -> "3kizkardes"
      */
     fun normalize(name: String?): String {
         if (name.isNullOrBlank()) return ""
-        val lower = name.trim().lowercase()
-        val convertedNumbers = convertTurkishNumberWords(lower)
-
-        return convertedNumbers
-            .replace('ç', 'c')
-            .replace('ğ', 'g')
-            .replace('ı', 'i')
+        val turkishCleaned = name.trim()
             .replace('İ', 'i')
+            .replace('I', 'i')
+            .replace('ı', 'i')
+            .replace('Ç', 'c')
+            .replace('ç', 'c')
+            .replace('Ğ', 'g')
+            .replace('ğ', 'g')
+            .replace('Ö', 'o')
             .replace('ö', 'o')
+            .replace('Ş', 's')
             .replace('ş', 's')
+            .replace('Ü', 'u')
             .replace('ü', 'u')
-            .replace("[^a-z0-9]".toRegex(), "")
+            .lowercase()
+
+        val convertedNumbers = convertTurkishNumberWords(turkishCleaned)
+
+        return convertedNumbers.replace("[^a-z0-9]".toRegex(), "")
     }
 
     /**

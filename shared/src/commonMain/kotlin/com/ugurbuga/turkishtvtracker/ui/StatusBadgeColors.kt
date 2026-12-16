@@ -114,7 +114,7 @@ fun getStatusBadgeColors(status: String?): StatusBadgeColors {
                 )
             }
         }
-        SeriesStatus.YENI_DIZI -> {
+        SeriesStatus.YENI_SEZON -> {
             if (isDark) {
                 StatusBadgeColors(
                     containerColor = Color(0xFF1E3A8A),
@@ -131,7 +131,7 @@ fun getStatusBadgeColors(status: String?): StatusBadgeColors {
                 )
             }
         }
-        SeriesStatus.YENI_SEZON -> {
+        SeriesStatus.YENI_DIZI -> {
             if (isDark) {
                 StatusBadgeColors(
                     containerColor = Color(0xFF4C1D95),

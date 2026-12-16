@@ -414,7 +414,7 @@ fun RatingsScreenContent(
                                     // 1. Exclude (OZET) in Weekly ratings
                                     var entries = if (state.ratingMode == RatingMode.WEEKLY) {
                                         state.audienceEntries.filterNot { entry ->
-                                            entry.name.contains("(?i)\\bOZET\\b|\\bÖZET\\b|\\(OZET\\)|\\(ÖZET\\)".toRegex())
+                                            entry.name.contains(Regex("""\bOZET\b|\bÖZET\b|\(OZET\)|\(ÖZET\)""", RegexOption.IGNORE_CASE))
                                         }
                                     } else {
                                         state.audienceEntries
@@ -423,7 +423,7 @@ fun RatingsScreenContent(
                                     // 2. Filter by "Sadece Dizilerim" if enabled
                                     if (state.onlyMySeries && state.mySeriesNames.isNotEmpty()) {
                                         entries = entries.filter { entry ->
-                                            val cleanName = entry.name.replace("(?i)\\s*\\(ÖZET\\)|\\s*\\(OZET\\)|\\s*ÖZET|\\s*OZET".toRegex(), "").trim()
+                                            val cleanName = entry.name.replace(Regex("""\s*\(ÖZET\)|\s*\(OZET\)|\s*ÖZET|\s*OZET""", RegexOption.IGNORE_CASE), "").trim()
                                             state.mySeriesNames.any { mySeriesName ->
                                                 SeriesMatcher.isMatch(cleanName, mySeriesName)
                                             }

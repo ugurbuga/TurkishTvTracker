@@ -412,7 +412,7 @@ private fun parseContentBlocks(htmlOrText: String): List<NewsContentBlock> {
 
 private fun cleanHtmlTags(html: String): String {
     return html
-        .replace(Regex("(?i)<br\\s*/?>"), "\n")
+        .replace(Regex("""<br\s*/?>""", RegexOption.IGNORE_CASE), "\n")
         .replace(Regex("<[^>]+>"), "")
         .replace("&nbsp;", " ")
         .replace("&amp;", "&")
