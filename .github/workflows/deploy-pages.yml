@@ -35,6 +35,8 @@ jobs:
 
       - name: Build Wasm/JS Web Distribution
         run: ./gradlew :webApp:wasmJsBrowserDistribution --no-daemon
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Upload Artifact
         uses: actions/upload-pages-artifact@v3
