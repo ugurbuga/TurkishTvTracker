@@ -20,6 +20,7 @@ androidx-testExt = "1.3.0"
 androidx-testRunner = "1.7.0"
 androidx-datastore = "1.2.1"
 androidx-work = "2.11.2"
+androidx-glance = "1.1.1"
 
 # --- AndroidX Lifecycle ---
 androidx-lifecycle = "2.11.0"
@@ -54,7 +55,7 @@ signalr = "11.0.0"
 rxjava = "3.1.8"
 
 # --- Previo & Inspecto Tools ---
-previo = "1.0.0-alpha17"
+previo = "1.0.0-alpha18"
 inspecto = "1.0.0-alpha21"
 
 # --- Build Plugins & Firebase / Ads ---
@@ -82,6 +83,10 @@ androidx-core-ktx = { module = "androidx.core:core-ktx", version.ref = "androidx
 androidx-espresso-core = { module = "androidx.test.espresso:espresso-core", version.ref = "androidx-espresso" }
 androidx-testExt-junit = { module = "androidx.test.ext:junit", version.ref = "androidx-testExt" }
 androidx-testRunner = { module = "androidx.test:runner", version.ref = "androidx-testRunner" }
+androidx-glance-appwidget = { module = "androidx.glance:glance-appwidget", version.ref = "androidx-glance" }
+androidx-glance-appwidget-preview = { module = "androidx.glance:glance-appwidget-preview", version.ref = "androidx-glance" }
+androidx-glance-preview = { module = "androidx.glance:glance-preview", version.ref = "androidx-glance" }
+androidx-glance-material3 = { module = "androidx.glance:glance-material3", version.ref = "androidx-glance" }
 androidx-datastore-preferences = { module = "androidx.datastore:datastore-preferences", version.ref = "androidx-datastore" }
 androidx-work-runtime = { module = "androidx.work:work-runtime-ktx", version.ref = "androidx-work" }
 

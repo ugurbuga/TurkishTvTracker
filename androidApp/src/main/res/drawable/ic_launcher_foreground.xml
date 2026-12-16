@@ -1,0 +1,43 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="512"
+    android:viewportHeight="512">
+    <group
+        android:scaleX="0.6819646"
+        android:scaleY="0.6819646"
+        android:translateX="81.41707"
+        android:translateY="98.00245">
+
+        <!-- Transparent TV frame with blue outline -->
+        <path
+            android:fillColor="#00000000"
+            android:pathData="M125,132 H387 C406.9,132 423,148.1 423,168 V326 C423,345.9 406.9,362 387,362 H125 C105.1,362 89,345.9 89,326 V168 C89,148.1 105.1,132 125,132 Z"
+            android:strokeWidth="16"
+            android:strokeColor="#FFFFFF"
+            android:strokeLineJoin="round" />
+
+        <!-- Play symbol -->
+        <path
+            android:fillColor="#A78BFA"
+            android:pathData="M218,195 C218,186 227,181 235,186 L315,235 C323,240 323,251 315,256 L235,305 C227,310 218,305 218,296 Z" />
+
+        <!-- Bottom detail -->
+        <path
+            android:pathData="M190,391 H322"
+            android:strokeWidth="12"
+            android:strokeColor="#FFFFFF"
+            android:strokeLineCap="round" />
+
+        <!-- Amber star -->
+        <path
+            android:fillColor="#F59E0B"
+            android:pathData="M393,68 C398,86 402,90 420,95 C402,100 398,104 393,122 C388,104 384,100 366,95 C384,90 388,86 393,68 Z" />
+
+        <!-- Violet accent -->
+        <path
+            android:fillColor="#A78BFA"
+            android:pathData="M345,83 C348,94 351,97 362,100 C351,103 348,106 345,117 C342,106 339,103 328,100 C339,97 342,94 345,83 Z" />
+
+    </group>
+</vector>
