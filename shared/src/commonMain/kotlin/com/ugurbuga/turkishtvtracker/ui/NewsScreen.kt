@@ -1,6 +1,7 @@
 package com.ugurbuga.turkishtvtracker.ui
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
@@ -18,6 +19,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.ugurbuga.turkishtvtracker.data.NewsItem
@@ -386,6 +388,9 @@ fun NewsScreenContent(
                     }
                 }
             }
+
+            // Coming Soon Overlay on top of existing screen
+            NewsComingSoonOverlay(modifier = Modifier.fillMaxSize())
         }
     }
 }
@@ -542,5 +547,94 @@ fun NewsScreenDarkPreview() {
                 availableSeries = listOf("Kızılcık Şerbeti", "Yörük Kızı")
             )
         )
+    }
+}
+
+@Composable
+fun NewsComingSoonOverlay(
+    modifier: Modifier = Modifier
+) {
+    Box(
+        modifier = modifier
+            .fillMaxSize()
+            .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.92f))
+            .padding(24.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        Surface(
+            modifier = Modifier
+                .fillMaxWidth()
+                .wrapContentHeight(),
+            shape = RoundedCornerShape(16.dp),
+            color = MaterialTheme.colorScheme.surfaceContainerHigh,
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)),
+            shadowElevation = 8.dp
+        ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(28.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(16.dp)
+            ) {
+                // Top Icon & Badge
+                Surface(
+                    color = MaterialTheme.colorScheme.primaryContainer,
+                    shape = RoundedCornerShape(24.dp)
+                ) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp)
+                    ) {
+                        Text(text = "✨", fontSize = 18.sp)
+                        Text(
+                            text = "YAPIM AŞAMASINDA",
+                            style = MaterialTheme.typography.labelSmall,
+                            fontWeight = FontWeight.ExtraBold,
+                            color = MaterialTheme.colorScheme.onPrimaryContainer,
+                            letterSpacing = 1.sp
+                        )
+                    }
+                }
+
+                Text(
+                    text = "📰",
+                    fontSize = 48.sp
+                )
+
+                Text(
+                    text = "Haberler Çok Yakında!",
+                    style = MaterialTheme.typography.headlineSmall,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    textAlign = TextAlign.Center
+                )
+
+                Text(
+                    text = "Dizi ve televizyon dünyasından en güncel gelişmeler, özel röportajlar ve gündem haberleri çok yakında burada sizlerle buluşacak.",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    textAlign = TextAlign.Center,
+                    lineHeight = 22.sp
+                )
+            }
+        }
+    }
+}
+
+@Preview(name = "[Components] [1] [NewsComingSoonOverlay] [Light Mode]")
+@Composable
+fun NewsComingSoonOverlayLightPreview() {
+    TvTrackerTheme(darkTheme = false) {
+        NewsComingSoonOverlay()
+    }
+}
+
+@Preview(name = "[Components] [2] [NewsComingSoonOverlay] [Dark Mode]")
+@Composable
+fun NewsComingSoonOverlayDarkPreview() {
+    TvTrackerTheme(darkTheme = true) {
+        NewsComingSoonOverlay()
     }
 }
