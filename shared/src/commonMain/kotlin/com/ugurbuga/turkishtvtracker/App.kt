@@ -1,16 +1,11 @@
 package com.ugurbuga.turkishtvtracker
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.Leaderboard
@@ -32,14 +27,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -111,196 +102,171 @@ fun App(
     val appFontFamily = FontFamily(Font(Res.font.plus_jakarta_sans))
 
     TvTrackerTheme(darkTheme = isDarkTheme) {
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .background(MaterialTheme.colorScheme.scrim.copy(alpha = 0.85f)),
-            contentAlignment = Alignment.Center
+        Surface(
+            modifier = Modifier.fillMaxSize(),
+            color = MaterialTheme.colorScheme.background
         ) {
-            BoxWithConstraints(
-                modifier = Modifier.fillMaxSize(),
-                contentAlignment = Alignment.Center
-            ) {
-                val isWideScreen = maxWidth > 600.dp
-                val appModifier = if (isWideScreen) {
-                    val targetWidth = (maxHeight * (9f / 16f)).coerceAtMost(540.dp)
-                    Modifier
-                        .width(targetWidth)
-                        .fillMaxHeight()
-                        .padding(vertical = 16.dp)
-                        .shadow(24.dp, RoundedCornerShape(16.dp))
-                        .clip(RoundedCornerShape(16.dp))
-                } else {
-                    Modifier.fillMaxSize()
-                }
-
-                Surface(
-                    modifier = appModifier,
-                    color = MaterialTheme.colorScheme.background
-                ) {
-                    Scaffold(
-                        bottomBar = {
-                            Column {
-                                HorizontalDivider(
-                                    color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f),
-                                    thickness = 1.dp
-                                )
-                                NavigationBar(
-                                    containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
-                                    tonalElevation = 0.dp
-                                ) {
-                                    userSettings.tabOrder.forEach { tabId ->
-                                        val selected = currentTab == tabId
-                                        val (iconVector, labelRes) = when (tabId) {
-                                            AppTabId.SCHEDULE -> Icons.Filled.CalendarMonth to Res.string.nav_schedule
-                                            AppTabId.NEWS -> Icons.Filled.Newspaper to Res.string.nav_news
-                                            AppTabId.RATINGS -> Icons.Filled.Leaderboard to Res.string.nav_ratings
-                                            AppTabId.SETTINGS -> Icons.Filled.Settings to Res.string.nav_settings
-                                        }
-                                        NavigationBarItem(
-                                            selected = selected,
-                                            onClick = {
-                                                if (currentTab == tabId) {
-                                                    reselectTriggers =
-                                                        reselectTriggers + (tabId to kotlin.time.Clock.System.now()
-                                                            .toEpochMilliseconds())
-                                                } else {
-                                                    currentTab = tabId
-                                                }
-                                            },
-                                            icon = {
-                                                Icon(
-                                                    imageVector = iconVector,
-                                                    contentDescription = stringResource(labelRes),
-                                                    modifier = Modifier.size(24.dp)
-                                                )
-                                            },
-                                            label = {
-                                                Text(
-                                                    text = stringResource(labelRes),
-                                                    style = MaterialTheme.typography.labelMedium,
-                                                    fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium
-                                                )
-                                            },
-                                            colors = NavigationBarItemDefaults.colors(
-                                                selectedIconColor = MaterialTheme.colorScheme.primary,
-                                                selectedTextColor = MaterialTheme.colorScheme.primary,
-                                                indicatorColor = Color.Transparent,
-                                                unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                                                unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant
-                                            )
-                                        )
-                                    }
-                                }
-                            }
-                        },
-                        modifier = Modifier.fillMaxSize()
-                    ) { innerPadding ->
-                        Box(
-                            modifier = Modifier
-                                .fillMaxSize()
-                                .padding(bottom = innerPadding.calculateBottomPadding())
+            Scaffold(
+                bottomBar = {
+                    Column {
+                        HorizontalDivider(
+                            color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f),
+                            thickness = 1.dp
+                        )
+                        NavigationBar(
+                            containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+                            tonalElevation = 0.dp
                         ) {
-                            saveableStateHolder.SaveableStateProvider(currentTab) {
-                                when (currentTab) {
-                                    AppTabId.SCHEDULE -> {
-                                        SeriesScreen(
-                                            isDarkTheme = isDarkTheme,
-                                            onThemeToggle = {
-                                                val nextTheme =
-                                                    if (isDarkTheme) ThemeOption.LIGHT else ThemeOption.DARK
-                                                settingsViewModel.updateTheme(nextTheme)
-                                            },
-                                            reselectTrigger = reselectTriggers[AppTabId.SCHEDULE]
-                                                ?: 0L,
-                                            modifier = Modifier.fillMaxSize()
-                                        )
-                                    }
-
-                                    AppTabId.NEWS -> {
-                                        NewsScreen(
-                                            isDarkTheme = isDarkTheme,
-                                            onThemeToggle = {
-                                                val nextTheme =
-                                                    if (isDarkTheme) ThemeOption.LIGHT else ThemeOption.DARK
-                                                settingsViewModel.updateTheme(nextTheme)
-                                            },
-                                            reselectTrigger = reselectTriggers[AppTabId.NEWS] ?: 0L,
-                                            modifier = Modifier.fillMaxSize()
-                                        )
-                                    }
-
-                                    AppTabId.RATINGS -> {
-                                        RatingsScreen(
-                                            isDarkTheme = isDarkTheme,
-                                            onThemeToggle = {
-                                                val nextTheme =
-                                                    if (isDarkTheme) ThemeOption.LIGHT else ThemeOption.DARK
-                                                settingsViewModel.updateTheme(nextTheme)
-                                            },
-                                            reselectTrigger = reselectTriggers[AppTabId.RATINGS]
-                                                ?: 0L,
-                                            modifier = Modifier.fillMaxSize()
-                                        )
-                                    }
-
-                                    AppTabId.SETTINGS -> {
-                                        SettingsScreen(
-                                            userSettings = userSettings,
-                                            isDarkTheme = isDarkTheme,
-                                            onThemeToggle = {
-                                                val nextTheme =
-                                                    if (isDarkTheme) ThemeOption.LIGHT else ThemeOption.DARK
-                                                settingsViewModel.updateTheme(nextTheme)
-                                            },
-                                            reselectTrigger = reselectTriggers[AppTabId.SETTINGS]
-                                                ?: 0L,
-                                            onThemeSelect = { option ->
-                                                settingsViewModel.updateTheme(
-                                                    option
-                                                )
-                                            },
-                                            onInitialTabSelect = { tab ->
-                                                settingsViewModel.updateInitialTab(
-                                                    tab
-                                                )
-                                            },
-                                            onMoveTabUp = { tab -> settingsViewModel.moveTabUp(tab) },
-                                            onMoveTabDown = { tab ->
-                                                settingsViewModel.moveTabDown(
-                                                    tab
-                                                )
-                                            },
-                                            onReorderTabs = { newOrder ->
-                                                settingsViewModel.updateTabOrder(
-                                                    newOrder
-                                                )
-                                            },
-                                            onResetDefaults = { settingsViewModel.resetDefaults() },
-                                            onOpenNetworkInspector = { Inspecto.launch() },
-                                            onOpenPrevioCatalog = { Previo.launch() },
-                                            modifier = Modifier.fillMaxSize()
-                                        )
-                                    }
+                            userSettings.tabOrder.forEach { tabId ->
+                                val selected = currentTab == tabId
+                                val (iconVector, labelRes) = when (tabId) {
+                                    AppTabId.SCHEDULE -> Icons.Filled.CalendarMonth to Res.string.nav_schedule
+                                    AppTabId.NEWS -> Icons.Filled.Newspaper to Res.string.nav_news
+                                    AppTabId.RATINGS -> Icons.Filled.Leaderboard to Res.string.nav_ratings
+                                    AppTabId.SETTINGS -> Icons.Filled.Settings to Res.string.nav_settings
                                 }
+                                NavigationBarItem(
+                                    selected = selected,
+                                    onClick = {
+                                        if (currentTab == tabId) {
+                                            reselectTriggers =
+                                                reselectTriggers + (tabId to kotlin.time.Clock.System.now()
+                                                    .toEpochMilliseconds())
+                                        } else {
+                                            currentTab = tabId
+                                        }
+                                    },
+                                    icon = {
+                                        Icon(
+                                            imageVector = iconVector,
+                                            contentDescription = stringResource(labelRes),
+                                            modifier = Modifier.size(24.dp)
+                                        )
+                                    },
+                                    label = {
+                                        Text(
+                                            text = stringResource(labelRes),
+                                            style = MaterialTheme.typography.labelMedium,
+                                            fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium
+                                        )
+                                    },
+                                    colors = NavigationBarItemDefaults.colors(
+                                        selectedIconColor = MaterialTheme.colorScheme.primary,
+                                        selectedTextColor = MaterialTheme.colorScheme.primary,
+                                        indicatorColor = Color.Transparent,
+                                        unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
+                                )
+                            }
+                        }
+                    }
+                },
+                modifier = Modifier.fillMaxSize()
+            ) { innerPadding ->
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(bottom = innerPadding.calculateBottomPadding())
+                ) {
+                    saveableStateHolder.SaveableStateProvider(currentTab) {
+                        when (currentTab) {
+                            AppTabId.SCHEDULE -> {
+                                SeriesScreen(
+                                    isDarkTheme = isDarkTheme,
+                                    onThemeToggle = {
+                                        val nextTheme =
+                                            if (isDarkTheme) ThemeOption.LIGHT else ThemeOption.DARK
+                                        settingsViewModel.updateTheme(nextTheme)
+                                    },
+                                    reselectTrigger = reselectTriggers[AppTabId.SCHEDULE]
+                                        ?: 0L,
+                                    modifier = Modifier.fillMaxSize()
+                                )
+                            }
+
+                            AppTabId.NEWS -> {
+                                NewsScreen(
+                                    isDarkTheme = isDarkTheme,
+                                    onThemeToggle = {
+                                        val nextTheme =
+                                            if (isDarkTheme) ThemeOption.LIGHT else ThemeOption.DARK
+                                        settingsViewModel.updateTheme(nextTheme)
+                                    },
+                                    reselectTrigger = reselectTriggers[AppTabId.NEWS] ?: 0L,
+                                    modifier = Modifier.fillMaxSize()
+                                )
+                            }
+
+                            AppTabId.RATINGS -> {
+                                RatingsScreen(
+                                    isDarkTheme = isDarkTheme,
+                                    onThemeToggle = {
+                                        val nextTheme =
+                                            if (isDarkTheme) ThemeOption.LIGHT else ThemeOption.DARK
+                                        settingsViewModel.updateTheme(nextTheme)
+                                    },
+                                    reselectTrigger = reselectTriggers[AppTabId.RATINGS]
+                                        ?: 0L,
+                                    modifier = Modifier.fillMaxSize()
+                                )
+                            }
+
+                            AppTabId.SETTINGS -> {
+                                SettingsScreen(
+                                    userSettings = userSettings,
+                                    isDarkTheme = isDarkTheme,
+                                    onThemeToggle = {
+                                        val nextTheme =
+                                            if (isDarkTheme) ThemeOption.LIGHT else ThemeOption.DARK
+                                        settingsViewModel.updateTheme(nextTheme)
+                                    },
+                                    reselectTrigger = reselectTriggers[AppTabId.SETTINGS]
+                                        ?: 0L,
+                                    onThemeSelect = { option ->
+                                        settingsViewModel.updateTheme(
+                                            option
+                                        )
+                                    },
+                                    onInitialTabSelect = { tab ->
+                                        settingsViewModel.updateInitialTab(
+                                            tab
+                                        )
+                                    },
+                                    onMoveTabUp = { tab -> settingsViewModel.moveTabUp(tab) },
+                                    onMoveTabDown = { tab ->
+                                        settingsViewModel.moveTabDown(
+                                            tab
+                                        )
+                                    },
+                                    onReorderTabs = { newOrder ->
+                                        settingsViewModel.updateTabOrder(
+                                            newOrder
+                                        )
+                                    },
+                                    onResetDefaults = { settingsViewModel.resetDefaults() },
+                                    onOpenNetworkInspector = { Inspecto.launch() },
+                                    onOpenPrevioCatalog = { Previo.launch() },
+                                    modifier = Modifier.fillMaxSize()
+                                )
                             }
                         }
                     }
                 }
             }
-
-            if (isDebug()) {
-                InspectoOverlay(fontFamily = appFontFamily) {}
-                PrevioOverlay(
-                    config = PrevioConfig(
-                        title = "Previo Component Catalog",
-                        enabled = isDebug(),
-                        typography = typography,
-                        colorScheme = colorScheme,
-                        isDarkTheme = isDarkTheme
-                    )
-                ) {}
-            }
         }
+    }
+
+    if (isDebug()) {
+        InspectoOverlay(fontFamily = appFontFamily) {}
+        PrevioOverlay(
+            config = PrevioConfig(
+                title = "Previo Component Catalog",
+                enabled = isDebug(),
+                typography = typography,
+                colorScheme = colorScheme,
+                isDarkTheme = isDarkTheme
+            )
+        ) {}
     }
 }

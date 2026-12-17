@@ -9,6 +9,7 @@ import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.ugurbuga.turkishtvtracker.util.AppVerticalScrollbar
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.filled.Bookmark
@@ -494,28 +495,40 @@ fun RatingsScreenContent(
                                         }
                                     }
                                 } else {
-                                    // Rating Entries List
-                                    LazyColumn(
-                                        state = listState,
-                                        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 12.dp),
-                                        verticalArrangement = Arrangement.spacedBy(10.dp),
+                                    // Rating Entries List with Vertical Scrollbar
+                                    Box(
                                         modifier = Modifier
                                             .fillMaxWidth()
                                             .weight(1f)
                                     ) {
-                                        items(
-                                            items = processedEntries,
-                                            key = { entry -> "rating_${entry.rank}_${entry.name}_${entry.channel}" }
-                                        ) { entry ->
-                                            val matchedSeries = remember(entry.name, state.mySeriesItems) {
-                                                SeriesMatcher.findBestMatch(entry.name, state.mySeriesItems) { it.name }
+                                        LazyColumn(
+                                            state = listState,
+                                            contentPadding = PaddingValues(horizontal = 12.dp, vertical = 12.dp),
+                                            verticalArrangement = Arrangement.spacedBy(10.dp),
+                                            modifier = Modifier.fillMaxSize()
+                                        ) {
+                                            items(
+                                                items = processedEntries,
+                                                key = { entry -> "rating_${entry.rank}_${entry.name}_${entry.channel}" }
+                                            ) { entry ->
+                                                val matchedSeries = remember(entry.name, state.mySeriesItems) {
+                                                    SeriesMatcher.findBestMatch(entry.name, state.mySeriesItems) { it.name }
+                                                }
+                                                RatingCard(
+                                                    entry = entry,
+                                                    matchedSeries = matchedSeries,
+                                                    onSeriesClick = onSeriesClick
+                                                )
                                             }
-                                            RatingCard(
-                                                entry = entry,
-                                                matchedSeries = matchedSeries,
-                                                onSeriesClick = onSeriesClick
-                                            )
                                         }
+
+                                        AppVerticalScrollbar(
+                                            scrollState = listState,
+                                            modifier = Modifier
+                                                .align(Alignment.CenterEnd)
+                                                .fillMaxHeight()
+                                                .padding(end = 2.dp)
+                                        )
                                     }
                                 }
                             }
@@ -550,7 +563,7 @@ fun RatingCard(
 
     val cardBorder = when {
         entry.rank == 1 -> BorderStroke(1.dp, MaterialTheme.colorScheme.tertiary.copy(alpha = if (isDark) 0.65f else 0.45f))
-        entry.rank == 2 -> BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.5f))
+        entry.rank == 2 -> BorderStroke(1.dp, MaterialTheme.colorScheme.outline)
         entry.rank == 3 -> BorderStroke(1.dp, MaterialTheme.colorScheme.tertiary.copy(alpha = 0.35f))
         matchedSeries != null -> BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.4f))
         else -> BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f))

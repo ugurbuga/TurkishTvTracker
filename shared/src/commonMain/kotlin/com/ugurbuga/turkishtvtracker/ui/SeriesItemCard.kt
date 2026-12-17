@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -117,25 +118,21 @@ fun SeriesItemCardGrid(
     onClick: (() -> Unit)? = null
 ) {
     val statusColors = getStatusBadgeColors(seriesItem.status)
-    val cardBorder = if (statusColors.borderColor != Color.Transparent) {
-        BorderStroke(1.dp, statusColors.borderColor)
-    } else {
-        BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
-    }
 
     Card(
         modifier = modifier
             .fillMaxWidth()
+            .widthIn(max = 240.dp)
             .height(250.dp)
             .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier),
         shape = RoundedCornerShape(4.dp),
         colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surface
+            containerColor = Color.Transparent
         ),
-        border = cardBorder,
+        border = null,
         elevation = CardDefaults.cardElevation(
-            defaultElevation = 3.dp,
-            focusedElevation = 5.dp
+            defaultElevation = 0.dp,
+            focusedElevation = 0.dp
         )
     ) {
         Box(
@@ -221,12 +218,12 @@ fun SeriesItemCardGrid(
                 }
             }
 
-            // Bottom Section: Semi-Transparent Overlay with Series Details
+            // Bottom Section: Overlay with Series Details matching List card details background
             Surface(
                 modifier = Modifier
                     .align(Alignment.BottomCenter)
                     .fillMaxWidth(),
-                color = MaterialTheme.colorScheme.surface.copy(alpha = 0.94f)
+                color = statusColors.cardHighlightColor.copy(alpha = 0.5f)
             ) {
                 Column(
                     modifier = Modifier
@@ -297,25 +294,21 @@ fun SeriesItemCardList(
     onClick: (() -> Unit)? = null
 ) {
     val statusColors = getStatusBadgeColors(seriesItem.status)
-    val cardBorder = if (statusColors.borderColor != Color.Transparent) {
-        BorderStroke(1.dp, statusColors.borderColor)
-    } else {
-        BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
-    }
 
     Card(
         modifier = modifier
             .fillMaxWidth()
+            .widthIn(max = 480.dp)
             .height(135.dp)
             .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier),
         shape = RoundedCornerShape(4.dp),
         colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surface
+            containerColor = Color.Transparent
         ),
-        border = cardBorder,
+        border = null,
         elevation = CardDefaults.cardElevation(
-            defaultElevation = 2.dp,
-            focusedElevation = 5.dp
+            defaultElevation = 0.dp,
+            focusedElevation = 0.dp
         )
     ) {
         Row(
@@ -347,7 +340,7 @@ fun SeriesItemCardList(
                 modifier = Modifier
                     .weight(1f)
                     .fillMaxHeight()
-                    .background(if (statusColors.cardHighlightColor != Color.Transparent) statusColors.cardHighlightColor else Color.Transparent)
+                    .background(statusColors.cardHighlightColor)
                     .padding(12.dp),
                 verticalArrangement = Arrangement.SpaceBetween
             ) {

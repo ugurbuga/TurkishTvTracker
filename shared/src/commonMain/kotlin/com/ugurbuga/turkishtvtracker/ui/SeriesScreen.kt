@@ -23,6 +23,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.ugurbuga.turkishtvtracker.data.SeriesItem
 import com.ugurbuga.turkishtvtracker.domain.DayGroup
 import com.ugurbuga.turkishtvtracker.domain.SeriesUiState
+import com.ugurbuga.turkishtvtracker.util.AppVerticalScrollbar
 import com.ugurbuga.turkishtvtracker.domain.SeriesViewModel
 import com.ugurbuga.turkishtvtracker.ui.theme.TvTrackerTheme
 import kotlinx.serialization.json.Json
@@ -284,7 +285,7 @@ fun SeriesScreenContent(
                                         DateHeader(dayGroup = dayGroup)
 
                                         if (isGridView) {
-                                            val columnsCount = if (screenWidth >= 600.dp) 4 else 2
+                                            val columnsCount = (screenWidth / 200.dp).toInt().coerceIn(2, 6)
                                             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                                                 dayGroup.series.chunked(columnsCount).forEach { rowSeries ->
                                                     Row(
@@ -292,7 +293,10 @@ fun SeriesScreenContent(
                                                         modifier = Modifier.fillMaxWidth()
                                                     ) {
                                                         rowSeries.forEach { seriesItem ->
-                                                            Box(modifier = Modifier.weight(1f)) {
+                                                            Box(
+                                                                modifier = Modifier.weight(1f),
+                                                                contentAlignment = Alignment.Center
+                                                            ) {
                                                                 SeriesItemCard(
                                                                     seriesItem = seriesItem,
                                                                     isGridView = true,
@@ -309,13 +313,43 @@ fun SeriesScreenContent(
                                                 }
                                             }
                                         } else {
-                                            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                                                dayGroup.series.forEach { seriesItem ->
-                                                    SeriesItemCard(
-                                                        seriesItem = seriesItem,
-                                                        isGridView = false,
-                                                        onClick = { onSeriesClick(seriesItem) }
-                                                    )
+                                            val listColumnsCount = (screenWidth / 400.dp).toInt().coerceIn(1, 3)
+                                            if (listColumnsCount == 1) {
+                                                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                                                    dayGroup.series.forEach { seriesItem ->
+                                                        SeriesItemCard(
+                                                            seriesItem = seriesItem,
+                                                            isGridView = false,
+                                                            onClick = { onSeriesClick(seriesItem) }
+                                                        )
+                                                    }
+                                                }
+                                            } else {
+                                                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                                                    dayGroup.series.chunked(listColumnsCount).forEach { rowSeries ->
+                                                        Row(
+                                                            horizontalArrangement = Arrangement.spacedBy(10.dp),
+                                                            modifier = Modifier.fillMaxWidth()
+                                                        ) {
+                                                            rowSeries.forEach { seriesItem ->
+                                                                Box(
+                                                                    modifier = Modifier.weight(1f),
+                                                                    contentAlignment = Alignment.Center
+                                                                ) {
+                                                                    SeriesItemCard(
+                                                                        seriesItem = seriesItem,
+                                                                        isGridView = false,
+                                                                        onClick = { onSeriesClick(seriesItem) }
+                                                                    )
+                                                                }
+                                                            }
+                                                            if (rowSeries.size < listColumnsCount) {
+                                                                repeat(listColumnsCount - rowSeries.size) {
+                                                                    Spacer(modifier = Modifier.weight(1f))
+                                                                }
+                                                            }
+                                                        }
+                                                    }
                                                 }
                                             }
                                         }
@@ -323,6 +357,14 @@ fun SeriesScreenContent(
                                 }
                             }
                         }
+
+                        AppVerticalScrollbar(
+                            scrollState = listState,
+                            modifier = Modifier
+                                .align(Alignment.CenterEnd)
+                                .fillMaxHeight()
+                                .padding(end = 2.dp)
+                        )
                     }
                 }
             }
@@ -418,7 +460,7 @@ fun SeriesScreenLightPreview() {
                         date = "2026-10-08",
                         dayName = "Pazartesi",
                         formattedDate = "9 Kasım 2026, Pazartesi",
-                        isToday = true,
+                        isToday = false,
                         series = listOf(
                             SeriesItem(
                                 name = "Altı Üstü İstanbul",
@@ -478,7 +520,7 @@ fun SeriesScreenDarkPreview() {
                         date = "2026-10-06",
                         dayName = "Pazartesi",
                         formattedDate = "9 Kasım 2026, Pazartesi",
-                        isToday = true,
+                        isToday = false,
                         series = listOf(
                             SeriesItem(
                                 name = "Altı Üstü İstanbul",
