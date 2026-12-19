@@ -1,3 +1,6 @@
 <resources>
     <string name="app_name">TurkishTvTracker</string>
+    <string name="push_notification_channel_id">tv_tracker_updates</string>
+    <string name="push_notification_channel_name">Turkish TV Tracker</string>
+    <string name="push_notification_channel_description">Ratings and app updates</string>
 </resources>

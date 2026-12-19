@@ -38,6 +38,7 @@ import com.ugurbuga.turkishtvtracker.data.TvSeriesDetail
 import com.ugurbuga.turkishtvtracker.data.YoutubeVideoItem
 import com.ugurbuga.turkishtvtracker.ui.theme.TvTrackerTheme
 import com.ugurbuga.turkishtvtracker.util.BackHandler
+import com.ugurbuga.turkishtvtracker.ui.PreviewConstants
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
 import kotlinx.datetime.toLocalDateTime
@@ -111,13 +112,21 @@ fun SeriesDetailScreen(
         modifier = modifier.fillMaxSize(),
         color = MaterialTheme.colorScheme.background
     ) {
-        Box(modifier = Modifier.fillMaxSize()) {
-            LazyColumn(
-                state = listState,
-                modifier = Modifier.fillMaxSize(),
-                contentPadding = PaddingValues(bottom = 32.dp),
-                verticalArrangement = Arrangement.spacedBy(20.dp)
+        Box(
+            modifier = Modifier.fillMaxSize(),
+            contentAlignment = Alignment.TopCenter
+        ) {
+            Box(
+                modifier = Modifier
+                    .fillMaxHeight()
+                    .widthIn(max = PreviewConstants.APP_MAX_CONTENT_WIDTH)
             ) {
+                LazyColumn(
+                    state = listState,
+                    modifier = Modifier.fillMaxSize(),
+                    contentPadding = PaddingValues(bottom = 32.dp),
+                    verticalArrangement = Arrangement.spacedBy(20.dp)
+                ) {
                 // Header Backdrop Cover Image
                 item {
                     Box(
@@ -653,6 +662,7 @@ fun SeriesDetailScreen(
         }
     }
 }
+}
 
 @Composable
 fun SeriesDetailSkeletonLoading(
@@ -845,6 +855,52 @@ fun SeriesDetailScreenLightPreview() {
 @Preview(name = "[Screens] [2] [SeriesDetailScreen] [Dark Mode]")
 @Composable
 fun SeriesDetailScreenDarkPreview() {
+    TvTrackerTheme(darkTheme = true) {
+        SeriesDetailScreen(
+            seriesItem = SeriesItem(
+                name = "Kızılcık Şerbeti",
+                channel = "Show TV",
+                day = "Cuma",
+                date = "2026-11-13",
+                time = "20:00",
+                episode = "146. Bölüm",
+                status = "Yeni Bölüm",
+                liveUrl = "https://www.showtv.com.tr/canli-yayin"
+            ),
+            onBackClick = {}
+        )
+    }
+}
+
+@Preview(
+    name = "[Screens] [3] [SeriesDetailScreen] [Web Browser 2440x900 Light]",
+    device = PreviewConstants.WEB_BROWSER_SPEC
+)
+@Composable
+fun SeriesDetailScreenWebBrowserLightPreview() {
+    TvTrackerTheme(darkTheme = false) {
+        SeriesDetailScreen(
+            seriesItem = SeriesItem(
+                name = "Kızılcık Şerbeti",
+                channel = "Show TV",
+                day = "Cuma",
+                date = "2026-11-13",
+                time = "20:00",
+                episode = "146. Bölüm",
+                status = "Yeni Bölüm",
+                liveUrl = "https://www.showtv.com.tr/canli-yayin"
+            ),
+            onBackClick = {}
+        )
+    }
+}
+
+@Preview(
+    name = "[Screens] [4] [SeriesDetailScreen] [Web Browser 2440x900 Dark]",
+    device = PreviewConstants.WEB_BROWSER_SPEC
+)
+@Composable
+fun SeriesDetailScreenWebBrowserDarkPreview() {
     TvTrackerTheme(darkTheme = true) {
         SeriesDetailScreen(
             seriesItem = SeriesItem(

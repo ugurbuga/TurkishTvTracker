@@ -190,7 +190,8 @@ fun RatingsScreenContent(
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(innerPadding)
+                .padding(innerPadding),
+            contentAlignment = Alignment.TopCenter
         ) {
             when (val state = uiState) {
                 is RatingsUiState.Loading -> {
@@ -249,7 +250,11 @@ fun RatingsScreenContent(
                 }
 
                 is RatingsUiState.Success -> {
-                    Column(modifier = Modifier.fillMaxSize()) {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxHeight()
+                            .widthIn(max = PreviewConstants.APP_MAX_CONTENT_WIDTH)
+                    ) {
                         // Top Mode Selection Row (Günlük / Haftalık)
                         Row(
                             modifier = Modifier
@@ -505,6 +510,7 @@ fun RatingsScreenContent(
                                             state = listState,
                                             contentPadding = PaddingValues(horizontal = 12.dp, vertical = 12.dp),
                                             verticalArrangement = Arrangement.spacedBy(10.dp),
+                                            horizontalAlignment = Alignment.CenterHorizontally,
                                             modifier = Modifier.fillMaxSize()
                                         ) {
                                             items(
@@ -573,6 +579,7 @@ fun RatingCard(
 
     Surface(
         modifier = modifier
+            .widthIn(max = 480.dp)
             .fillMaxWidth()
             .then(
                 if (matchedSeries != null && onSeriesClick != null) {
@@ -873,6 +880,55 @@ fun RatingsScreenLightPreview() {
 @Preview(name = "[Screens] [2] [RatingsScreen] [Dark Mode]")
 @Composable
 fun RatingsScreenDarkPreview() {
+    TvTrackerTheme(darkTheme = true) {
+        RatingsScreenContent(
+            uiState = RatingsUiState.Success(
+                ratingMode = RatingMode.WEEKLY,
+                allDates = listOf("2026-11-08", "2026-11-01"),
+                visibleDates = listOf("2026-11-08", "2026-11-01"),
+                selectedDate = "2026-11-08",
+                ratingResponse = null,
+                selectedAudience = "TOTAL",
+                audienceEntries = listOf(
+                    RatingEntry(rank = 1, name = "KIZILCIK ŞERBETİ", channel = "SHOW TV", rating = 7.84, share = 19.36),
+                    RatingEntry(rank = 2, name = "BAHAR", channel = "SHOW TV", rating = 6.74, share = 17.66)
+                )
+            )
+        )
+    }
+}
+
+@Preview(
+    name = "[Screens] [3] [RatingsScreen] [Web Browser 2440x900 Light]",
+    device = PreviewConstants.WEB_BROWSER_SPEC
+)
+@Composable
+fun RatingsScreenWebBrowserLightPreview() {
+    TvTrackerTheme(darkTheme = false) {
+        RatingsScreenContent(
+            uiState = RatingsUiState.Success(
+                ratingMode = RatingMode.DAILY,
+                allDates = listOf("2023-05-23", "2023-05-22"),
+                visibleDates = listOf("2023-05-23", "2023-05-22"),
+                selectedDate = "2023-05-23",
+                ratingResponse = null,
+                selectedAudience = "TOTAL",
+                audienceEntries = listOf(
+                    RatingEntry(rank = 1, name = "BEN BU CİHANA SIĞMAZAM", channel = "ATV", rating = 5.04, share = 13.36),
+                    RatingEntry(rank = 2, name = "ÜÇ KIZ KARDEŞ", channel = "KANAL D", rating = 4.74, share = 12.66),
+                    RatingEntry(rank = 3, name = "AİLE", channel = "SHOW TV", rating = 4.29, share = 11.31)
+                )
+            )
+        )
+    }
+}
+
+@Preview(
+    name = "[Screens] [4] [RatingsScreen] [Web Browser 2440x900 Dark]",
+    device = PreviewConstants.WEB_BROWSER_SPEC
+)
+@Composable
+fun RatingsScreenWebBrowserDarkPreview() {
     TvTrackerTheme(darkTheme = true) {
         RatingsScreenContent(
             uiState = RatingsUiState.Success(

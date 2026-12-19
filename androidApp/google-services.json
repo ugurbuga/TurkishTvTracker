@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "166196466914",
+    "project_id": "turkish-tv-tracker",
+    "storage_bucket": "turkish-tv-tracker.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:166196466914:android:127a6bb87a0d5a4bed3abb",
+        "android_client_info": {
+          "package_name": "com.ugurbuga.turkishtvtracker"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBPEX2Kr-FOlyvhReQCO9etGLt2l174evo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

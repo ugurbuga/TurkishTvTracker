@@ -61,6 +61,7 @@ inspecto = "1.0.0-alpha21"
 # --- Build Plugins & Firebase / Ads ---
 buildConfig = "6.1.2"
 mavenPublish = "0.37.0"
+firebaseBom = "33.10.0"
 firebaseAnalytics = "22.5.0"
 firebaseCrashlytics = "19.4.4"
 googleMobileAds = "25.4.0"
@@ -143,7 +144,9 @@ signalr = { module = "com.microsoft.signalr:signalr", version.ref = "signalr" }
 rxjava = { module = "io.reactivex.rxjava3:rxjava", version = "rxjava" }
 
 # --- Firebase & Ads ---
+firebase-bom = { module = "com.google.firebase:firebase-bom", version.ref = "firebaseBom" }
 firebase-analytics = { module = "com.google.firebase:firebase-analytics-ktx", version.ref = "firebaseAnalytics" }
+firebase-messaging = { module = "com.google.firebase:firebase-messaging-ktx" }
 firebase-crashlytics = { module = "com.google.firebase:firebase-crashlytics-ktx", version.ref = "firebaseCrashlytics" }
 google-play-services-ads = { module = "com.google.android.gms:play-services-ads", version.ref = "googleMobileAds" }
 googlePlayReview = { module = "com.google.android.play:review-ktx", version.ref = "googlePlayReview" }

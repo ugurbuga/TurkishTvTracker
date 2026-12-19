@@ -121,8 +121,8 @@ fun SeriesItemCardGrid(
 
     Card(
         modifier = modifier
+            .widthIn(min = 180.dp, max = 240.dp)
             .fillMaxWidth()
-            .widthIn(max = 240.dp)
             .height(250.dp)
             .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier),
         shape = RoundedCornerShape(4.dp),
@@ -297,8 +297,8 @@ fun SeriesItemCardList(
 
     Card(
         modifier = modifier
+            .widthIn(min = 340.dp, max = 480.dp)
             .fillMaxWidth()
-            .widthIn(max = 480.dp)
             .height(135.dp)
             .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier),
         shape = RoundedCornerShape(4.dp),

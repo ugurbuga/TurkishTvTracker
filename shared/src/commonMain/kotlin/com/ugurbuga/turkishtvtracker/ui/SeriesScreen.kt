@@ -25,6 +25,7 @@ import com.ugurbuga.turkishtvtracker.domain.DayGroup
 import com.ugurbuga.turkishtvtracker.domain.SeriesUiState
 import com.ugurbuga.turkishtvtracker.util.AppVerticalScrollbar
 import com.ugurbuga.turkishtvtracker.domain.SeriesViewModel
+import com.ugurbuga.turkishtvtracker.ui.PreviewConstants
 import com.ugurbuga.turkishtvtracker.ui.theme.TvTrackerTheme
 import kotlinx.serialization.json.Json
 import org.jetbrains.compose.resources.stringResource
@@ -251,6 +252,7 @@ fun SeriesScreenContent(
                         LazyColumn(
                             state = listState,
                             modifier = Modifier.fillMaxSize(),
+                            horizontalAlignment = Alignment.CenterHorizontally,
                             contentPadding = PaddingValues(horizontal = 12.dp, vertical = 12.dp),
                             verticalArrangement = Arrangement.spacedBy(16.dp)
                         ) {
@@ -269,8 +271,31 @@ fun SeriesScreenContent(
                                     else -> BorderStroke(1.dp, MaterialTheme.colorScheme.outline)
                                 }
 
+                                val minGridWidth = 180.dp
+                                val columnsCount = when {
+                                    screenWidth >= minGridWidth * 5 -> 5
+                                    screenWidth >= minGridWidth * 4 -> 4
+                                    screenWidth >= minGridWidth * 3 -> 3
+                                    else -> 2
+                                }
+
+                                val minListWidth = 340.dp
+                                val listColumnsCount = when {
+                                    screenWidth >= minListWidth * 3 -> 3
+                                    screenWidth >= minListWidth * 2 -> 2
+                                    else -> 1
+                                }
+
+                                val maxSectionWidth = if (isGridView) {
+                                    ((240.dp * columnsCount) + (12.dp * (columnsCount - 1)) + 24.dp).coerceAtMost(PreviewConstants.APP_MAX_CONTENT_WIDTH)
+                                } else {
+                                    ((480.dp * listColumnsCount) + (10.dp * (listColumnsCount - 1)) + 24.dp).coerceAtMost(PreviewConstants.APP_MAX_CONTENT_WIDTH)
+                                }
+
                                 Surface(
-                                    modifier = Modifier.fillMaxWidth(),
+                                    modifier = Modifier
+                                        .wrapContentWidth(align = Alignment.CenterHorizontally)
+                                        .widthIn(max = maxSectionWidth),
                                     shape = RoundedCornerShape(4.dp),
                                     color = sectionContainerColor,
                                     border = sectionBorder,
@@ -278,14 +303,13 @@ fun SeriesScreenContent(
                                 ) {
                                     Column(
                                         modifier = Modifier
-                                            .fillMaxWidth()
+                                            .wrapContentWidth()
                                             .padding(12.dp),
                                         verticalArrangement = Arrangement.spacedBy(12.dp)
                                     ) {
                                         DateHeader(dayGroup = dayGroup)
 
                                         if (isGridView) {
-                                            val columnsCount = (screenWidth / 200.dp).toInt().coerceIn(2, 6)
                                             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                                                 dayGroup.series.chunked(columnsCount).forEach { rowSeries ->
                                                     Row(
@@ -313,7 +337,6 @@ fun SeriesScreenContent(
                                                 }
                                             }
                                         } else {
-                                            val listColumnsCount = (screenWidth / 400.dp).toInt().coerceIn(1, 3)
                                             if (listColumnsCount == 1) {
                                                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                                                     dayGroup.series.forEach { seriesItem ->
@@ -529,6 +552,234 @@ fun SeriesScreenDarkPreview() {
                                 date = "2026-11-09",
                                 time = "20:00",
                                 episode = "20. Bölüm",
+                                status = "Yeni Bölüm"
+                            )
+                        )
+                    )
+                ),
+                initialScrollIndex = 0
+            ),
+            onRetry = {},
+            onSeriesClick = {}
+        )
+    }
+}
+
+@Preview(name = "[Screens] [3] [SeriesScreen] [Wide Screen Light]")
+@Composable
+fun SeriesScreenWideLightPreview() {
+    TvTrackerTheme(darkTheme = false) {
+        SeriesScreenContent(
+            uiState = SeriesUiState.Success(
+                dayGroups = listOf(
+                    DayGroup(
+                        date = "2026-12-14",
+                        dayName = "Pazartesi",
+                        formattedDate = "14 Aralık 2026, Pazartesi",
+                        isToday = true,
+                        series = listOf(
+                            SeriesItem(
+                                name = "Altı Üstü İstanbul",
+                                channel = "atv",
+                                day = "Pazartesi",
+                                date = "2026-12-14",
+                                time = "20:00",
+                                episode = "25. Bölüm",
+                                status = "Yeni Bölüm"
+                            ),
+                            SeriesItem(
+                                name = "Uzak Şehir",
+                                channel = "Kanal D",
+                                day = "Pazartesi",
+                                date = "2026-12-14",
+                                time = "20:00",
+                                episode = "77. Bölüm",
+                                status = "Yeni Bölüm"
+                            ),
+                            SeriesItem(
+                                name = "Evlilik Güzeldir",
+                                channel = "TRT 1",
+                                day = "Pazartesi",
+                                date = "2026-12-14",
+                                time = "20:00",
+                                episode = "14. Bölüm",
+                                status = "Yeni Bölüm"
+                            )
+                        )
+                    )
+                ),
+                initialScrollIndex = 0
+            ),
+            onRetry = {},
+            onSeriesClick = {}
+        )
+    }
+}
+
+@Preview(name = "[Screens] [4] [SeriesScreen] [Wide Screen Dark]")
+@Composable
+fun SeriesScreenWideDarkPreview() {
+    TvTrackerTheme(darkTheme = true) {
+        SeriesScreenContent(
+            uiState = SeriesUiState.Success(
+                dayGroups = listOf(
+                    DayGroup(
+                        date = "2026-12-14",
+                        dayName = "Pazartesi",
+                        formattedDate = "14 Aralık 2026, Pazartesi",
+                        isToday = true,
+                        series = listOf(
+                            SeriesItem(
+                                name = "Altı Üstü İstanbul",
+                                channel = "atv",
+                                day = "Pazartesi",
+                                date = "2026-12-14",
+                                time = "20:00",
+                                episode = "25. Bölüm",
+                                status = "Yeni Bölüm"
+                            ),
+                            SeriesItem(
+                                name = "Uzak Şehir",
+                                channel = "Kanal D",
+                                day = "Pazartesi",
+                                date = "2026-12-14",
+                                time = "20:00",
+                                episode = "77. Bölüm",
+                                status = "Yeni Bölüm"
+                            ),
+                            SeriesItem(
+                                name = "Evlilik Güzeldir",
+                                channel = "TRT 1",
+                                day = "Pazartesi",
+                                date = "2026-12-14",
+                                time = "20:00",
+                                episode = "14. Bölüm",
+                                status = "Yeni Bölüm"
+                            )
+                        )
+                    )
+                ),
+                initialScrollIndex = 0
+            ),
+            onRetry = {},
+            onSeriesClick = {}
+        )
+    }
+}
+
+@Preview(
+    name = "[Screens] [5] [SeriesScreen] [Web Browser 2440x900 Light]",
+    device = PreviewConstants.WEB_BROWSER_SPEC
+)
+@Composable
+fun SeriesScreenWebBrowserLightPreview() {
+    TvTrackerTheme(darkTheme = false) {
+        SeriesScreenContent(
+            uiState = SeriesUiState.Success(
+                dayGroups = listOf(
+                    DayGroup(
+                        date = "2026-12-14",
+                        dayName = "Pazartesi",
+                        formattedDate = "14 Aralık 2026, Pazartesi",
+                        isToday = true,
+                        series = listOf(
+                            SeriesItem(
+                                name = "Altı Üstü İstanbul",
+                                channel = "atv",
+                                day = "Pazartesi",
+                                date = "2026-12-14",
+                                time = "20:00",
+                                episode = "25. Bölüm",
+                                status = "Yeni Bölüm"
+                            ),
+                            SeriesItem(
+                                name = "Uzak Şehir",
+                                channel = "Kanal D",
+                                day = "Pazartesi",
+                                date = "2026-12-14",
+                                time = "20:00",
+                                episode = "77. Bölüm",
+                                status = "Yeni Bölüm"
+                            ),
+                            SeriesItem(
+                                name = "Evlilik Güzeldir",
+                                channel = "TRT 1",
+                                day = "Pazartesi",
+                                date = "2026-12-14",
+                                time = "20:00",
+                                episode = "14. Bölüm",
+                                status = "Yeni Bölüm"
+                            ),
+                            SeriesItem(
+                                name = "Kızılcık Şerbeti",
+                                channel = "Show TV",
+                                day = "Pazartesi",
+                                date = "2026-12-14",
+                                time = "20:00",
+                                episode = "80. Bölüm",
+                                status = "Yeni Bölüm"
+                            )
+                        )
+                    )
+                ),
+                initialScrollIndex = 0
+            ),
+            onRetry = {},
+            onSeriesClick = {}
+        )
+    }
+}
+
+@Preview(
+    name = "[Screens] [6] [SeriesScreen] [Web Browser 2440x900 Dark]",
+    device = PreviewConstants.WEB_BROWSER_SPEC
+)
+@Composable
+fun SeriesScreenWebBrowserDarkPreview() {
+    TvTrackerTheme(darkTheme = true) {
+        SeriesScreenContent(
+            uiState = SeriesUiState.Success(
+                dayGroups = listOf(
+                    DayGroup(
+                        date = "2026-12-14",
+                        dayName = "Pazartesi",
+                        formattedDate = "14 Aralık 2026, Pazartesi",
+                        isToday = true,
+                        series = listOf(
+                            SeriesItem(
+                                name = "Altı Üstü İstanbul",
+                                channel = "atv",
+                                day = "Pazartesi",
+                                date = "2026-12-14",
+                                time = "20:00",
+                                episode = "25. Bölüm",
+                                status = "Yeni Bölüm"
+                            ),
+                            SeriesItem(
+                                name = "Uzak Şehir",
+                                channel = "Kanal D",
+                                day = "Pazartesi",
+                                date = "2026-12-14",
+                                time = "20:00",
+                                episode = "77. Bölüm",
+                                status = "Yeni Bölüm"
+                            ),
+                            SeriesItem(
+                                name = "Evlilik Güzeldir",
+                                channel = "TRT 1",
+                                day = "Pazartesi",
+                                date = "2026-12-14",
+                                time = "20:00",
+                                episode = "14. Bölüm",
+                                status = "Yeni Bölüm"
+                            ),
+                            SeriesItem(
+                                name = "Kızılcık Şerbeti",
+                                channel = "Show TV",
+                                day = "Pazartesi",
+                                date = "2026-12-14",
+                                time = "20:00",
+                                episode = "80. Bölüm",
                                 status = "Yeni Bölüm"
                             )
                         )
