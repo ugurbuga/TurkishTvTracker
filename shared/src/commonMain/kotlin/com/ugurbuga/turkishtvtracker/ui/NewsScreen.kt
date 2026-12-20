@@ -28,7 +28,6 @@ import com.ugurbuga.turkishtvtracker.data.NewsItem
 import com.ugurbuga.turkishtvtracker.domain.NewsDayGroup
 import com.ugurbuga.turkishtvtracker.domain.NewsUiState
 import com.ugurbuga.turkishtvtracker.domain.NewsViewModel
-import com.ugurbuga.turkishtvtracker.ui.PreviewConstants
 import com.ugurbuga.turkishtvtracker.ui.theme.TvTrackerTheme
 import com.ugurbuga.turkishtvtracker.util.getTodayLocalDate
 import kotlinx.serialization.json.Json
@@ -184,15 +183,9 @@ fun NewsScreenContent(
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(innerPadding),
-            contentAlignment = Alignment.TopCenter
+                .padding(innerPadding)
         ) {
-            Box(
-                modifier = Modifier
-                    .fillMaxHeight()
-                    .widthIn(max = PreviewConstants.APP_MAX_CONTENT_WIDTH)
-            ) {
-                when (val state = uiState) {
+            when (val state = uiState) {
                 is NewsUiState.Loading -> {
                     TvTrackerLoadingScreen(modifier = Modifier.fillMaxSize())
                 }
@@ -402,7 +395,6 @@ fun NewsScreenContent(
             NewsComingSoonOverlay(modifier = Modifier.fillMaxSize())
         }
     }
-}
 }
 
 @Composable

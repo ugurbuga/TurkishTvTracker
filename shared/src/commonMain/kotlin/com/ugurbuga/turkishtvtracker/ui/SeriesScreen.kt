@@ -271,7 +271,7 @@ fun SeriesScreenContent(
                                     else -> BorderStroke(1.dp, MaterialTheme.colorScheme.outline)
                                 }
 
-                                val minGridWidth = 180.dp
+                                val minGridWidth = 240.dp
                                 val columnsCount = when {
                                     screenWidth >= minGridWidth * 5 -> 5
                                     screenWidth >= minGridWidth * 4 -> 4
@@ -279,23 +279,15 @@ fun SeriesScreenContent(
                                     else -> 2
                                 }
 
-                                val minListWidth = 340.dp
+                                val minListWidth = 480.dp
                                 val listColumnsCount = when {
                                     screenWidth >= minListWidth * 3 -> 3
                                     screenWidth >= minListWidth * 2 -> 2
                                     else -> 1
                                 }
 
-                                val maxSectionWidth = if (isGridView) {
-                                    ((240.dp * columnsCount) + (12.dp * (columnsCount - 1)) + 24.dp).coerceAtMost(PreviewConstants.APP_MAX_CONTENT_WIDTH)
-                                } else {
-                                    ((480.dp * listColumnsCount) + (10.dp * (listColumnsCount - 1)) + 24.dp).coerceAtMost(PreviewConstants.APP_MAX_CONTENT_WIDTH)
-                                }
-
                                 Surface(
-                                    modifier = Modifier
-                                        .wrapContentWidth(align = Alignment.CenterHorizontally)
-                                        .widthIn(max = maxSectionWidth),
+                                    modifier = Modifier,
                                     shape = RoundedCornerShape(4.dp),
                                     color = sectionContainerColor,
                                     border = sectionBorder,
@@ -337,39 +329,27 @@ fun SeriesScreenContent(
                                                 }
                                             }
                                         } else {
-                                            if (listColumnsCount == 1) {
-                                                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                                                    dayGroup.series.forEach { seriesItem ->
-                                                        SeriesItemCard(
-                                                            seriesItem = seriesItem,
-                                                            isGridView = false,
-                                                            onClick = { onSeriesClick(seriesItem) }
-                                                        )
-                                                    }
-                                                }
-                                            } else {
-                                                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                                                    dayGroup.series.chunked(listColumnsCount).forEach { rowSeries ->
-                                                        Row(
-                                                            horizontalArrangement = Arrangement.spacedBy(10.dp),
-                                                            modifier = Modifier.fillMaxWidth()
-                                                        ) {
-                                                            rowSeries.forEach { seriesItem ->
-                                                                Box(
-                                                                    modifier = Modifier.weight(1f),
-                                                                    contentAlignment = Alignment.Center
-                                                                ) {
-                                                                    SeriesItemCard(
-                                                                        seriesItem = seriesItem,
-                                                                        isGridView = false,
-                                                                        onClick = { onSeriesClick(seriesItem) }
-                                                                    )
-                                                                }
+                                            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                                                dayGroup.series.chunked(listColumnsCount).forEach { rowSeries ->
+                                                    Row(
+                                                        horizontalArrangement = Arrangement.spacedBy(10.dp),
+                                                        modifier = Modifier.fillMaxWidth()
+                                                    ) {
+                                                        rowSeries.forEach { seriesItem ->
+                                                            Box(
+                                                                modifier = Modifier.weight(1f),
+                                                                contentAlignment = Alignment.Center
+                                                            ) {
+                                                                SeriesItemCard(
+                                                                    seriesItem = seriesItem,
+                                                                    isGridView = false,
+                                                                    onClick = { onSeriesClick(seriesItem) }
+                                                                )
                                                             }
-                                                            if (rowSeries.size < listColumnsCount) {
-                                                                repeat(listColumnsCount - rowSeries.size) {
-                                                                    Spacer(modifier = Modifier.weight(1f))
-                                                                }
+                                                        }
+                                                        if (rowSeries.size < listColumnsCount) {
+                                                            repeat(listColumnsCount - rowSeries.size) {
+                                                                Spacer(modifier = Modifier.weight(1f))
                                                             }
                                                         }
                                                     }
@@ -445,7 +425,7 @@ fun ListViewIcon(
     }
 }
 
-@Preview(name = "[Screens] [1] [SeriesScreen] [Light Mode]")
+@Preview(name = "[Screens] [1] [SeriesScreen] [Light Mode]", showBackground = true, backgroundColor = 0xFFFFFFFF)
 @Composable
 fun SeriesScreenLightPreview() {
     TvTrackerTheme(darkTheme = false) {
@@ -515,7 +495,7 @@ fun SeriesScreenLightPreview() {
     }
 }
 
-@Preview(name = "[Screens] [2] [SeriesScreen] [Dark Mode]")
+@Preview(name = "[Screens] [2] [SeriesScreen] [Dark Mode]", showBackground = true, backgroundColor = 0xFF000000)
 @Composable
 fun SeriesScreenDarkPreview() {
     TvTrackerTheme(darkTheme = true) {

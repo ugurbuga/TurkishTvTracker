@@ -23,6 +23,7 @@ pluginManagement {
 
 dependencyResolutionManagement {
     repositories {
+        mavenLocal()
         google {
             mavenContent {
                 includeGroupAndSubgroups("androidx")
@@ -31,7 +32,6 @@ dependencyResolutionManagement {
             }
         }
         mavenCentral()
-        mavenLocal()
         maven {
             url = uri("https://maven.pkg.github.com/ugurbuga/inspecto")
             credentials {
@@ -58,5 +58,17 @@ include(":androidApp")
 include(":desktopApp")
 include(":shared")
 include(":webApp")
-//includeBuild("../Previo")
-//includeBuild("../Inspecto")
+
+includeBuild("../Previo") {
+    dependencySubstitution {
+        substitute(module("io.github.ugurbuga:previo-runtime")).using(project(":previo-runtime"))
+        substitute(module("io.github.ugurbuga:previo-processor")).using(project(":previo-processor"))
+    }
+}
+
+includeBuild("../Inspecto") {
+    dependencySubstitution {
+        substitute(module("io.github.ugurbuga:inspecto-core")).using(project(":inspecto-core"))
+        substitute(module("io.github.ugurbuga:inspecto-ktor")).using(project(":inspecto-ktor"))
+    }
+}

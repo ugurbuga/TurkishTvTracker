@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -121,9 +122,8 @@ fun SeriesItemCardGrid(
 
     Card(
         modifier = modifier
-            .widthIn(min = 180.dp, max = 240.dp)
-            .fillMaxWidth()
-            .height(250.dp)
+            .widthIn(min = 240.dp, max = 240.dp)
+            .wrapContentHeight()
             .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier),
         shape = RoundedCornerShape(4.dp),
         colors = CardDefaults.cardColors(
@@ -135,150 +135,140 @@ fun SeriesItemCardGrid(
             focusedElevation = 0.dp
         )
     ) {
-        Box(
-            modifier = Modifier.fillMaxSize()
+        Column(
+            modifier = Modifier.fillMaxWidth()
         ) {
-            // Full-Cover Background Image
-            val imageUrl =
-                seriesItem.image?.takeIf { it.startsWith("http://") || it.startsWith("https://") }
-            if (imageUrl != null) {
-                AsyncImage(
-                    model = imageUrl,
-                    contentDescription = seriesItem.name,
-                    contentScale = ContentScale.Crop,
-                    modifier = Modifier.fillMaxSize()
-                )
-            } else {
-                TvPlaceholderIcon(modifier = Modifier.fillMaxSize())
-            }
-
-            // Status Card Highlight Tint Overlay
-            if (statusColors.cardHighlightColor != Color.Transparent) {
-                Box(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .background(statusColors.cardHighlightColor)
-                )
-            }
-
-            // Top-Left: Channel Logo or Badge
-            val logoUrl =
-                seriesItem.channelLogo?.takeIf { it.startsWith("http://") || it.startsWith("https://") }
+            // Top Section: Poster Image with Channel & Time Badges
             Box(
-                modifier = Modifier.align(Alignment.TopStart)
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(260.dp)
             ) {
-                if (logoUrl != null) {
-                    Surface(
-                        color = MaterialTheme.colorScheme.surface.copy(alpha = 0.92f),
-                        shape = RoundedCornerShape(4.dp),
-                        shadowElevation = 2.dp
-                    ) {
-                        AsyncImage(
-                            model = logoUrl,
-                            contentDescription = seriesItem.channel,
-                            contentScale = ContentScale.Fit,
-                            modifier = Modifier
-                                .size(38.dp)
-                                .padding(4.dp)
-                                .clip(RoundedCornerShape(4.dp))
-                        )
-                    }
+                val imageUrl =
+                    seriesItem.image?.takeIf { it.startsWith("http://") || it.startsWith("https://") }
+                if (imageUrl != null) {
+                    AsyncImage(
+                        model = imageUrl,
+                        contentDescription = seriesItem.name,
+                        contentScale = ContentScale.Crop,
+                        modifier = Modifier.fillMaxSize()
+                    )
                 } else {
+                    TvPlaceholderIcon(modifier = Modifier.fillMaxSize())
+                }
+
+                // Top-Left: Channel Logo or Badge
+                val logoUrl =
+                    seriesItem.channelLogo?.takeIf { it.startsWith("http://") || it.startsWith("https://") }
+                Box(
+                    modifier = Modifier.align(Alignment.TopStart)
+                ) {
+                    if (logoUrl != null) {
+                        Surface(
+                            color = MaterialTheme.colorScheme.surface.copy(alpha = 0.92f),
+                            shape = RoundedCornerShape(4.dp),
+                            shadowElevation = 2.dp
+                        ) {
+                            AsyncImage(
+                                model = logoUrl,
+                                contentDescription = seriesItem.channel,
+                                contentScale = ContentScale.Fit,
+                                modifier = Modifier
+                                    .size(34.dp)
+                                    .padding(4.dp)
+                                    .clip(RoundedCornerShape(4.dp))
+                            )
+                        }
+                    } else {
+                        Surface(
+                            color = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.92f),
+                            shape = RoundedCornerShape(4.dp),
+                            shadowElevation = 2.dp
+                        ) {
+                            Text(
+                                text = seriesItem.channel,
+                                style = MaterialTheme.typography.labelSmall,
+                                fontWeight = FontWeight.ExtraBold,
+                                color = MaterialTheme.colorScheme.onSecondaryContainer,
+                                modifier = Modifier.padding(horizontal = 6.dp, vertical = 3.dp)
+                            )
+                        }
+                    }
+                }
+
+                // Top-Right: Broadcast Time Badge
+                seriesItem.time?.let { time ->
                     Surface(
-                        color = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.92f),
+                        modifier = Modifier.align(Alignment.TopEnd),
+                        color = MaterialTheme.colorScheme.surfaceContainerHighest.copy(alpha = 0.92f),
                         shape = RoundedCornerShape(4.dp),
                         shadowElevation = 2.dp
                     ) {
                         Text(
-                            text = seriesItem.channel,
+                            text = time,
                             style = MaterialTheme.typography.labelSmall,
-                            fontWeight = FontWeight.ExtraBold,
-                            color = MaterialTheme.colorScheme.onSecondaryContainer,
-                            modifier = Modifier.padding(horizontal = 7.dp, vertical = 4.dp)
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.padding(horizontal = 6.dp, vertical = 3.dp)
                         )
                     }
                 }
             }
 
-            // Top-Right: Broadcast Time Badge
-            seriesItem.time?.let { time ->
-                Surface(
-                    modifier = Modifier.align(Alignment.TopEnd),
-                    color = MaterialTheme.colorScheme.surfaceContainerHighest.copy(alpha = 0.92f),
-                    shape = RoundedCornerShape(4.dp),
-                    shadowElevation = 2.dp
-                ) {
-                    Text(
-                        text = time,
-                        style = MaterialTheme.typography.labelMedium,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
-                    )
-                }
-            }
-
-            // Bottom Section: Overlay with Series Details matching List card details background
-            Surface(
+            // Bottom Section: Series Details Below Poster Image
+            Column(
                 modifier = Modifier
-                    .align(Alignment.BottomCenter)
-                    .fillMaxWidth(),
-                color = statusColors.cardHighlightColor.copy(alpha = 0.5f)
+                    .fillMaxWidth()
+                    .background(statusColors.cardHighlightColor)
+                    .padding(8.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp)
             ) {
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(10.dp)
+                Text(
+                    text = seriesItem.name,
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis
+                )
+
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    modifier = Modifier.fillMaxWidth()
                 ) {
-                    Text(
-                        text = seriesItem.name,
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.onSurface,
-                        maxLines = 2,
-                        overflow = TextOverflow.Ellipsis
-                    )
+                    seriesItem.episode?.let { episode ->
+                        Text(
+                            text = episode,
+                            style = MaterialTheme.typography.bodySmall,
+                            fontWeight = FontWeight.Medium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.weight(1f, fill = false)
+                        )
+                    }
 
-                    Spacer(modifier = Modifier.height(6.dp))
-
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        modifier = Modifier.fillMaxWidth()
-                    ) {
-                        seriesItem.episode?.let { episode ->
-                            Text(
-                                text = episode,
-                                style = MaterialTheme.typography.bodySmall,
-                                fontWeight = FontWeight.Medium,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                                modifier = Modifier.weight(1f, fill = false)
-                            )
+                    seriesItem.status?.let { status ->
+                        val badgeBorder = if (statusColors.borderColor != Color.Transparent) {
+                            BorderStroke(1.dp, statusColors.borderColor)
+                        } else {
+                            BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
                         }
-
-                        seriesItem.status?.let { status ->
-                            val badgeBorder = if (statusColors.borderColor != Color.Transparent) {
-                                BorderStroke(1.dp, statusColors.borderColor)
-                            } else {
-                                BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
-                            }
-                            Surface(
-                                color = statusColors.containerColor,
-                                shape = RoundedCornerShape(4.dp),
-                                border = badgeBorder
-                            ) {
-                                Text(
-                                    text = status,
-                                    style = MaterialTheme.typography.labelSmall,
-                                    fontWeight = FontWeight.ExtraBold,
-                                    color = statusColors.textColor,
-                                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis
-                                )
-                            }
+                        Surface(
+                            color = statusColors.containerColor,
+                            shape = RoundedCornerShape(4.dp),
+                            border = badgeBorder
+                        ) {
+                            Text(
+                                text = status,
+                                style = MaterialTheme.typography.labelSmall,
+                                fontWeight = FontWeight.ExtraBold,
+                                color = statusColors.textColor,
+                                modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
                         }
                     }
                 }
@@ -297,8 +287,7 @@ fun SeriesItemCardList(
 
     Card(
         modifier = modifier
-            .widthIn(min = 340.dp, max = 480.dp)
-            .fillMaxWidth()
+            .widthIn(min = 480.dp, max = 480.dp)
             .height(135.dp)
             .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier),
         shape = RoundedCornerShape(4.dp),
@@ -511,7 +500,7 @@ private val sampleBuHaftaYok = SeriesItem(
     status = "Bu hafta yok"
 )
 
-@Preview(name = "[Components] [1] [SeriesItemCard List] [Light Mode]")
+@Preview(name = "[Components] [1] [SeriesItemCard List] [Light Mode]", showBackground = true, backgroundColor = 0xFFFFFFFF)
 @Composable
 fun SeriesItemCardStatusesListLightPreview() {
     TvTrackerTheme(darkTheme = false) {
@@ -527,7 +516,7 @@ fun SeriesItemCardStatusesListLightPreview() {
     }
 }
 
-@Preview(name = "[Components] [2] [SeriesItemCard List] [Dark Mode]")
+@Preview(name = "[Components] [2] [SeriesItemCard List] [Dark Mode]", showBackground = true, backgroundColor = 0xFF000000)
 @Composable
 fun SeriesItemCardStatusesListDarkPreview() {
     TvTrackerTheme(darkTheme = true) {
@@ -543,7 +532,7 @@ fun SeriesItemCardStatusesListDarkPreview() {
     }
 }
 
-@Preview(name = "[Components] [3] [SeriesItemCard Grid] [Light Mode]")
+@Preview(name = "[Components] [3] [SeriesItemCard Grid] [Light Mode]", showBackground = true, backgroundColor = 0xFFFFFFFF)
 @Composable
 fun SeriesItemCardStatusesGridLightPreview() {
     TvTrackerTheme(darkTheme = false) {
@@ -574,8 +563,7 @@ fun SeriesItemCardStatusesGridLightPreview() {
     }
 }
 
-
-@Preview(name = "[Components] [4] [SeriesItemCard Grid] [Dark Mode]")
+@Preview(name = "[Components] [4] [SeriesItemCard Grid] [Dark Mode]", showBackground = true, backgroundColor = 0xFF000000)
 @Composable
 fun SeriesItemCardStatusesGridDarkPreview() {
     TvTrackerTheme(darkTheme = true) {

@@ -250,11 +250,7 @@ fun RatingsScreenContent(
                 }
 
                 is RatingsUiState.Success -> {
-                    Column(
-                        modifier = Modifier
-                            .fillMaxHeight()
-                            .widthIn(max = PreviewConstants.APP_MAX_CONTENT_WIDTH)
-                    ) {
+                    Column(modifier = Modifier.fillMaxSize()) {
                         // Top Mode Selection Row (Günlük / Haftalık)
                         Row(
                             modifier = Modifier

@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CalendarMonth
@@ -33,7 +32,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.modifier.modifierLocalConsumer
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -143,8 +141,8 @@ fun App(
                                         onClick = {
                                             if (currentTab == tabId) {
                                                 reselectTriggers =
-                                                    reselectTriggers + (tabId to kotlin.time.Clock.System.now()
-                                                        .toEpochMilliseconds())
+                                                    reselectTriggers + (tabId to (reselectTriggers[tabId]
+                                                        ?: 0L) + 1L)
                                             } else {
                                                 currentTab = tabId
                                             }
@@ -268,16 +266,23 @@ fun App(
                 }
 
                 if (isDebug()) {
-                    InspectoOverlay(fontFamily = appFontFamily) {}
-                    PrevioOverlay(
-                        config = PrevioConfig(
-                            title = "Previo Component Catalog",
-                            enabled = isDebug(),
-                            typography = typography,
-                            colorScheme = colorScheme,
-                            isDarkTheme = isDarkTheme
-                        )
-                    ) {}
+                    Box(
+                        modifier = Modifier
+                            .fillMaxHeight()
+                            .widthIn(max = PreviewConstants.APP_MAX_CONTENT_WIDTH),
+                    ) {
+                        InspectoOverlay(fontFamily = appFontFamily) {}
+                        PrevioOverlay(
+                            config = PrevioConfig(
+                                title = "Previo Component Catalog",
+                                enabled = isDebug(),
+                                typography = typography,
+                                colorScheme = colorScheme,
+                                isDarkTheme = isDarkTheme
+                            ),
+                            autoInitHook = { com.ugurbuga.previo.runtime.PrevioAutoInitHook() }
+                        ) {}
+                    }
                 }
             }
         }
