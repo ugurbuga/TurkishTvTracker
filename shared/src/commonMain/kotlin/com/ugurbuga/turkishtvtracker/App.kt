@@ -279,8 +279,7 @@ fun App(
                                 typography = typography,
                                 colorScheme = colorScheme,
                                 isDarkTheme = isDarkTheme
-                            ),
-                            autoInitHook = { com.ugurbuga.previo.runtime.PrevioAutoInitHook() }
+                            )
                         ) {}
                     }
                 }
