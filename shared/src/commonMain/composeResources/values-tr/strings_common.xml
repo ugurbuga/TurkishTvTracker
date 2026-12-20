@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">Türk TV Rehberi</string>
+    <string name="loading">Yükleniyor...</string>
+    <string name="error_title">Veriler yüklenemedi</string>
+    <string name="retry">Tekrar Dene</string>
+    <string name="back">Geri</string>
+    <string name="today_badge">BUGÜN</string>
+    <string name="read_more">Devamını Oku</string>
+    <string name="read_less">Daha Az Göster</string>
+</resources>

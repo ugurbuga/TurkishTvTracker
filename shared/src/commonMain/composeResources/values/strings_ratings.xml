@@ -1,0 +1,15 @@
+<resources>
+    <string name="ratings_title">TV Ratings</string>
+    <string name="ratings_subtitle">Daily TV show viewership rankings</string>
+    <string name="ratings_badge">RATINGS</string>
+    <string name="ratings_error_title">Failed to load ratings</string>
+    <string name="daily_ratings">Daily Ratings</string>
+    <string name="weekly_ratings">Weekly Ratings</string>
+    <string name="audience_total">TOTAL</string>
+    <string name="audience_ab">AB</string>
+    <string name="audience_abc1">ABC1</string>
+    <string name="rating_score">Rating: %1$.2f</string>
+    <string name="share_score">Share: %1$.2f%%</string>
+    <string name="rank_format">Rank #%1$d</string>
+    <string name="nav_ratings">Ratings</string>
+</resources>

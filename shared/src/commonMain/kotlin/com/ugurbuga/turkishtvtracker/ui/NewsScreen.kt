@@ -149,7 +149,7 @@ fun NewsScreenContent(
                                 shape = RoundedCornerShape(4.dp)
                             ) {
                                 Text(
-                                    text = "HABER",
+                                    text = stringResource(Res.string.news_badge),
                                     style = MaterialTheme.typography.labelSmall,
                                     fontWeight = FontWeight.ExtraBold,
                                     color = MaterialTheme.colorScheme.onPrimary,
@@ -595,7 +595,7 @@ fun NewsComingSoonOverlay(
                     ) {
                         Text(text = "✨", fontSize = 18.sp)
                         Text(
-                            text = "YAPIM AŞAMASINDA",
+                            text = stringResource(Res.string.under_construction_badge),
                             style = MaterialTheme.typography.labelSmall,
                             fontWeight = FontWeight.ExtraBold,
                             color = MaterialTheme.colorScheme.onPrimaryContainer,
@@ -610,7 +610,7 @@ fun NewsComingSoonOverlay(
                 )
 
                 Text(
-                    text = "Haberler Çok Yakında!",
+                    text = stringResource(Res.string.news_coming_soon_title),
                     style = MaterialTheme.typography.headlineSmall,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSurface,
@@ -618,7 +618,7 @@ fun NewsComingSoonOverlay(
                 )
 
                 Text(
-                    text = "Dizi ve televizyon dünyasından en güncel gelişmeler, özel röportajlar ve gündem haberleri çok yakında burada sizlerle buluşacak.",
+                    text = stringResource(Res.string.news_coming_soon_subtitle),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center,

@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">Turkish TV Tracker</string>
+    <string name="loading">Loading...</string>
+    <string name="error_title">Failed to load data</string>
+    <string name="retry">Retry</string>
+    <string name="back">Back</string>
+    <string name="today_badge">TODAY</string>
+    <string name="read_more">Read More</string>
+    <string name="read_less">Read Less</string>
+</resources>

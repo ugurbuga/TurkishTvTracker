@@ -1,0 +1,23 @@
+<resources>
+    <string name="settings_title">Settings</string>
+    <string name="settings_subtitle">App preferences and customization</string>
+    <string name="settings_badge">SETTINGS</string>
+    <string name="theme_selection">Theme Preference</string>
+    <string name="theme_system">System Default</string>
+    <string name="theme_system_subtitle">Automatic</string>
+    <string name="theme_light">Light Theme</string>
+    <string name="theme_light_subtitle">Daylight</string>
+    <string name="theme_dark">Dark Theme</string>
+    <string name="theme_dark_subtitle">Night</string>
+    <string name="initial_tab_selection">Opening Screen</string>
+    <string name="tab_order_selection">Bottom Tab Bar Order</string>
+    <string name="reset_defaults">Reset Preferences</string>
+    <string name="developer_options">Developer Options</string>
+    <string name="network_inspector">Network Inspector</string>
+    <string name="network_inspector_subtitle">Inspect HTTP requests, headers and responses</string>
+    <string name="open_network_inspector">Inspect Network Calls</string>
+    <string name="previo_catalog">Previo Component Catalog</string>
+    <string name="previo_catalog_subtitle">Explore UI component catalog and Compose previews</string>
+    <string name="open_previo_catalog">Open Catalog</string>
+    <string name="nav_settings">Settings</string>
+</resources>

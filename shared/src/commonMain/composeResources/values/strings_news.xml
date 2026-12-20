@@ -1,0 +1,15 @@
+<resources>
+    <string name="news_title">TV &amp; Series News</string>
+    <string name="news_subtitle">Latest updates from Turkish TV series world</string>
+    <string name="news_badge">NEWS</string>
+    <string name="news_source">Source</string>
+    <string name="read_full_article">Read Full Article</string>
+    <string name="news_loading_subtitle">Fetching latest TV and series news...</string>
+    <string name="news_error_title">Failed to load news</string>
+    <string name="news_count">%1$d Articles</string>
+    <string name="news_detail_title">News Detail</string>
+    <string name="nav_news">News</string>
+    <string name="under_construction_badge">IN DEVELOPMENT</string>
+    <string name="news_coming_soon_title">News Coming Soon!</string>
+    <string name="news_coming_soon_subtitle">Latest updates from the TV series world, exclusive interviews, and breaking news will be here soon.</string>
+</resources>

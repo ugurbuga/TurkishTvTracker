@@ -1,0 +1,19 @@
+<resources>
+    <string name="series_title">TV Broadcast Schedule</string>
+    <string name="schedule_subtitle">Weekly TV Guide &amp; Schedule</string>
+    <string name="schedule_badge">TV</string>
+    <string name="series_count">%1$d Shows</string>
+    <string name="loading_subtitle">Preparing live broadcast schedule and series details...</string>
+    <string name="loading_badge">LIVE BROADCAST DATA</string>
+    <string name="watch_live">🔴 WATCH LIVE</string>
+    <string name="videos_and_trailers">Videos &amp; Trailers</string>
+    <string name="no_videos_found">No videos available</string>
+    <string name="synopsis">Synopsis</string>
+    <string name="cast">Cast</string>
+    <string name="director">Director</string>
+    <string name="writers">Writers</string>
+    <string name="production_company">Production</string>
+    <string name="season_format">Season %1$d</string>
+    <string name="all_series">All Series</string>
+    <string name="nav_schedule">Schedule</string>
+</resources>

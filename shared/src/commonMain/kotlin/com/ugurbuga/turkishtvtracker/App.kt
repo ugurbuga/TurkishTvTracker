@@ -56,6 +56,7 @@ import com.ugurbuga.turkishtvtracker.ui.SettingsScreen
 import com.ugurbuga.turkishtvtracker.ui.theme.DarkColorScheme
 import com.ugurbuga.turkishtvtracker.ui.theme.LightColorScheme
 import com.ugurbuga.turkishtvtracker.ui.theme.TvTrackerTheme
+import com.ugurbuga.turkishtvtracker.ui.theme.getAppFontFamily
 import com.ugurbuga.turkishtvtracker.ui.theme.rememberTvTrackerTypography
 import com.ugurbuga.turkishtvtracker.util.RegisterShakeDetector
 import com.ugurbuga.turkishtvtracker.util.isDebug
@@ -66,7 +67,6 @@ import turkishtvtracker.shared.generated.resources.nav_news
 import turkishtvtracker.shared.generated.resources.nav_ratings
 import turkishtvtracker.shared.generated.resources.nav_schedule
 import turkishtvtracker.shared.generated.resources.nav_settings
-import turkishtvtracker.shared.generated.resources.plus_jakarta_sans
 
 @Composable
 fun App(
@@ -103,7 +103,7 @@ fun App(
     val typography = rememberTvTrackerTypography()
     val colorScheme = if (isDarkTheme) DarkColorScheme else LightColorScheme
 
-    val appFontFamily = FontFamily(Font(Res.font.plus_jakarta_sans))
+    val appFontFamily = getAppFontFamily()
 
     TvTrackerTheme(darkTheme = isDarkTheme) {
         Surface(

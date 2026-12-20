@@ -1,0 +1,15 @@
+<resources>
+    <string name="news_title">TV ve Dizi Haberleri</string>
+    <string name="news_subtitle">Dizi dünyasından en son haberler ve gelişmeler</string>
+    <string name="news_badge">HABER</string>
+    <string name="news_source">Kaynak</string>
+    <string name="read_full_article">Habere Git</string>
+    <string name="news_loading_subtitle">Son dizi haberleri yükleniyor...</string>
+    <string name="news_error_title">Haberler yüklenemedi</string>
+    <string name="news_count">%1$d Haber</string>
+    <string name="news_detail_title">Haber Detayı</string>
+    <string name="nav_news">Haberler</string>
+    <string name="under_construction_badge">YAPIM AŞAMASINDA</string>
+    <string name="news_coming_soon_title">Haberler Çok Yakında!</string>
+    <string name="news_coming_soon_subtitle">Dizi ve televizyon dünyasından en güncel gelişmeler, özel röportajlar ve gündem haberleri çok yakında burada sizlerle buluşacak.</string>
+</resources>

@@ -1,0 +1,15 @@
+<resources>
+    <string name="ratings_title">TV Reyting Sıralaması</string>
+    <string name="ratings_subtitle">Günlük TV dizileri ve programları izlenme oranları</string>
+    <string name="ratings_badge">REYTİNG</string>
+    <string name="ratings_error_title">Reyting verileri yüklenemedi</string>
+    <string name="daily_ratings">Günlük Reytingler</string>
+    <string name="weekly_ratings">Haftalık Reytingler</string>
+    <string name="audience_total">TOTAL</string>
+    <string name="audience_ab">AB</string>
+    <string name="audience_abc1">ABC1</string>
+    <string name="rating_score">Reyting: %1$.2f</string>
+    <string name="share_score">Pay: %1$.2f%%</string>
+    <string name="rank_format">#%1$d Sıra</string>
+    <string name="nav_ratings">Reytingler</string>
+</resources>

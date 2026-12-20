@@ -136,7 +136,7 @@ fun SeriesScreenContent(
                                 shape = RoundedCornerShape(4.dp)
                             ) {
                                 Text(
-                                    text = "TV",
+                                    text = stringResource(Res.string.schedule_badge),
                                     style = MaterialTheme.typography.labelSmall,
                                     fontWeight = FontWeight.ExtraBold,
                                     color = MaterialTheme.colorScheme.onPrimary,

@@ -156,7 +156,7 @@ fun RatingsScreenContent(
                                 shape = RoundedCornerShape(4.dp)
                             ) {
                                 Text(
-                                    text = "REYTİNG",
+                                    text = stringResource(Res.string.ratings_badge),
                                     style = MaterialTheme.typography.labelSmall,
                                     fontWeight = FontWeight.ExtraBold,
                                     color = MaterialTheme.colorScheme.onPrimary,
@@ -264,7 +264,7 @@ fun RatingsScreenContent(
                                 label = {
                                     Box(contentAlignment = Alignment.Center, modifier = Modifier.fillMaxWidth()) {
                                         Text(
-                                            text = "Günlük Reytingler",
+                                            text = stringResource(Res.string.daily_ratings),
                                             style = MaterialTheme.typography.labelMedium,
                                             fontWeight = if (state.ratingMode == RatingMode.DAILY) FontWeight.Bold else FontWeight.Medium
                                         )
@@ -279,7 +279,7 @@ fun RatingsScreenContent(
                                 label = {
                                     Box(contentAlignment = Alignment.Center, modifier = Modifier.fillMaxWidth()) {
                                         Text(
-                                            text = "Haftalık Reytingler",
+                                            text = stringResource(Res.string.weekly_ratings),
                                             style = MaterialTheme.typography.labelMedium,
                                             fontWeight = if (state.ratingMode == RatingMode.WEEKLY) FontWeight.Bold else FontWeight.Medium
                                         )

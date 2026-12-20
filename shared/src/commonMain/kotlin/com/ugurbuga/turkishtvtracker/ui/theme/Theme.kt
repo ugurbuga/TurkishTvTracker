@@ -17,7 +17,11 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.jetbrains.compose.resources.Font
 import turkishtvtracker.shared.generated.resources.Res
-import turkishtvtracker.shared.generated.resources.plus_jakarta_sans
+import turkishtvtracker.shared.generated.resources.outfit_bold
+import turkishtvtracker.shared.generated.resources.outfit_extrabold
+import turkishtvtracker.shared.generated.resources.outfit_medium
+import turkishtvtracker.shared.generated.resources.outfit_regular
+import turkishtvtracker.shared.generated.resources.outfit_semibold
 
 // Modern TV Series Tracker Palette
 // Primary: Vibrant Açık Mavi / Electric Sky Blue - Signature TV & broadcast accent
@@ -137,11 +141,11 @@ val DarkColorScheme = darkColorScheme(
 @Composable
 fun getAppFontFamily(): FontFamily {
     return FontFamily(
-        Font(Res.font.plus_jakarta_sans, FontWeight.Normal),
-        Font(Res.font.plus_jakarta_sans, FontWeight.Medium),
-        Font(Res.font.plus_jakarta_sans, FontWeight.SemiBold),
-        Font(Res.font.plus_jakarta_sans, FontWeight.Bold),
-        Font(Res.font.plus_jakarta_sans, FontWeight.ExtraBold)
+        Font(Res.font.outfit_regular, FontWeight.Normal),
+        Font(Res.font.outfit_medium, FontWeight.Medium),
+        Font(Res.font.outfit_semibold, FontWeight.SemiBold),
+        Font(Res.font.outfit_bold, FontWeight.Bold),
+        Font(Res.font.outfit_extrabold, FontWeight.ExtraBold)
     )
 }
 

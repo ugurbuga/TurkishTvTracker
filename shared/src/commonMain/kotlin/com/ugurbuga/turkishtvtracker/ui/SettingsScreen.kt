@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.OpenInNew
 import androidx.compose.material.icons.filled.BugReport
 import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.Check
@@ -81,14 +82,21 @@ import turkishtvtracker.shared.generated.resources.nav_settings
 import turkishtvtracker.shared.generated.resources.network_inspector
 import turkishtvtracker.shared.generated.resources.network_inspector_subtitle
 import turkishtvtracker.shared.generated.resources.open_network_inspector
+import turkishtvtracker.shared.generated.resources.open_previo_catalog
+import turkishtvtracker.shared.generated.resources.previo_catalog
+import turkishtvtracker.shared.generated.resources.previo_catalog_subtitle
 import turkishtvtracker.shared.generated.resources.reset_defaults
+import turkishtvtracker.shared.generated.resources.settings_badge
 import turkishtvtracker.shared.generated.resources.settings_subtitle
 import turkishtvtracker.shared.generated.resources.settings_title
 import turkishtvtracker.shared.generated.resources.tab_order_selection
 import turkishtvtracker.shared.generated.resources.theme_dark
+import turkishtvtracker.shared.generated.resources.theme_dark_subtitle
 import turkishtvtracker.shared.generated.resources.theme_light
+import turkishtvtracker.shared.generated.resources.theme_light_subtitle
 import turkishtvtracker.shared.generated.resources.theme_selection
 import turkishtvtracker.shared.generated.resources.theme_system
+import turkishtvtracker.shared.generated.resources.theme_system_subtitle
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -148,7 +156,7 @@ fun SettingsScreen(
                                 shape = RoundedCornerShape(4.dp)
                             ) {
                                 Text(
-                                    text = "AYARLAR",
+                                    text = stringResource(Res.string.settings_badge),
                                     style = MaterialTheme.typography.labelSmall,
                                     fontWeight = FontWeight.ExtraBold,
                                     color = MaterialTheme.colorScheme.onPrimary,
@@ -203,7 +211,7 @@ fun SettingsScreen(
                         CenteredOptionCard(
                             icon = Icons.Filled.SettingsSystemDaydream,
                             title = stringResource(Res.string.theme_system),
-                            subtitle = "Otomatik",
+                            subtitle = stringResource(Res.string.theme_system_subtitle),
                             isSelected = userSettings.themeOption == ThemeOption.SYSTEM,
                             onClick = { onThemeSelect(ThemeOption.SYSTEM) },
                             modifier = Modifier.weight(1f)
@@ -212,7 +220,7 @@ fun SettingsScreen(
                         CenteredOptionCard(
                             icon = Icons.Filled.LightMode,
                             title = stringResource(Res.string.theme_light),
-                            subtitle = "Gündüz",
+                            subtitle = stringResource(Res.string.theme_light_subtitle),
                             isSelected = userSettings.themeOption == ThemeOption.LIGHT,
                             onClick = { onThemeSelect(ThemeOption.LIGHT) },
                             modifier = Modifier.weight(1f)
@@ -221,7 +229,7 @@ fun SettingsScreen(
                         CenteredOptionCard(
                             icon = Icons.Filled.DarkMode,
                             title = stringResource(Res.string.theme_dark),
-                            subtitle = "Gece",
+                            subtitle = stringResource(Res.string.theme_dark_subtitle),
                             isSelected = userSettings.themeOption == ThemeOption.DARK,
                             onClick = { onThemeSelect(ThemeOption.DARK) },
                             modifier = Modifier.weight(1f)
@@ -303,7 +311,7 @@ fun SettingsScreen(
                             ) {
                                 Row(
                                     verticalAlignment = Alignment.CenterVertically,
-                                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp),
                                     modifier = Modifier.weight(1f)
                                 ) {
                                     Surface(
@@ -324,7 +332,7 @@ fun SettingsScreen(
                                         }
                                     }
 
-                                    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                                    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                                         Text(
                                             text = stringResource(Res.string.network_inspector),
                                             style = MaterialTheme.typography.titleSmall,
@@ -339,22 +347,25 @@ fun SettingsScreen(
                                     }
                                 }
 
-                                Button(
+                                Surface(
                                     onClick = onOpenNetworkInspector,
+                                    color = MaterialTheme.colorScheme.primary,
                                     shape = RoundedCornerShape(4.dp),
-                                    colors = ButtonDefaults.buttonColors(
-                                        containerColor = MaterialTheme.colorScheme.primary
-                                    ),
-                                    contentPadding = PaddingValues(
-                                        horizontal = 12.dp,
-                                        vertical = 6.dp
-                                    )
+                                    modifier = Modifier
+                                        .padding(start = 8.dp)
+                                        .size(38.dp)
                                 ) {
-                                    Text(
-                                        text = stringResource(Res.string.open_network_inspector),
-                                        style = MaterialTheme.typography.labelMedium,
-                                        fontWeight = FontWeight.Bold
-                                    )
+                                    Box(
+                                        contentAlignment = Alignment.Center,
+                                        modifier = Modifier.fillMaxSize()
+                                    ) {
+                                        Icon(
+                                            imageVector = Icons.AutoMirrored.Filled.OpenInNew,
+                                            contentDescription = stringResource(Res.string.open_network_inspector),
+                                            tint = MaterialTheme.colorScheme.onPrimary,
+                                            modifier = Modifier.size(20.dp)
+                                        )
+                                    }
                                 }
                             }
                         }
@@ -395,7 +406,7 @@ fun SettingsScreen(
                                         ) {
                                             Icon(
                                                 imageVector = Icons.Filled.GridView,
-                                                contentDescription = "Previo Component Catalog",
+                                                contentDescription = stringResource(Res.string.previo_catalog),
                                                 tint = MaterialTheme.colorScheme.secondary,
                                                 modifier = Modifier.size(22.dp)
                                             )
@@ -404,35 +415,38 @@ fun SettingsScreen(
 
                                     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                                         Text(
-                                            text = "Previo Component Catalog",
+                                            text = stringResource(Res.string.previo_catalog),
                                             style = MaterialTheme.typography.titleSmall,
                                             fontWeight = FontWeight.Bold,
                                             color = MaterialTheme.colorScheme.onSurface
                                         )
                                         Text(
-                                            text = "Bileşen kataloğunu ve preview'ları inceleyin",
+                                            text = stringResource(Res.string.previo_catalog_subtitle),
                                             style = MaterialTheme.typography.labelSmall,
                                             color = MaterialTheme.colorScheme.onSurfaceVariant
                                         )
                                     }
                                 }
 
-                                Button(
+                                Surface(
                                     onClick = onOpenPrevioCatalog,
+                                    color = MaterialTheme.colorScheme.secondary,
                                     shape = RoundedCornerShape(4.dp),
-                                    colors = ButtonDefaults.buttonColors(
-                                        containerColor = MaterialTheme.colorScheme.secondary
-                                    ),
-                                    contentPadding = PaddingValues(
-                                        horizontal = 12.dp,
-                                        vertical = 6.dp
-                                    )
+                                    modifier = Modifier
+                                        .padding(start = 8.dp)
+                                        .size(38.dp)
                                 ) {
-                                    Text(
-                                        text = "Kataloğu Aç",
-                                        style = MaterialTheme.typography.labelMedium,
-                                        fontWeight = FontWeight.Bold
-                                    )
+                                    Box(
+                                        contentAlignment = Alignment.Center,
+                                        modifier = Modifier.fillMaxSize()
+                                    ) {
+                                        Icon(
+                                            imageVector = Icons.AutoMirrored.Filled.OpenInNew,
+                                            contentDescription = stringResource(Res.string.open_previo_catalog),
+                                            tint = MaterialTheme.colorScheme.onSecondary,
+                                            modifier = Modifier.size(20.dp)
+                                        )
+                                    }
                                 }
                             }
                         }

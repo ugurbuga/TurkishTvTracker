@@ -1,0 +1,23 @@
+<resources>
+    <string name="settings_title">Uygulama Ayarları</string>
+    <string name="settings_subtitle">Tema, açılış ekranı ve sekme özelleştirme</string>
+    <string name="settings_badge">AYARLAR</string>
+    <string name="theme_selection">Görünüm Teması</string>
+    <string name="theme_system">Sistem Varsayılanı</string>
+    <string name="theme_system_subtitle">Otomatik</string>
+    <string name="theme_light">Açık Tema</string>
+    <string name="theme_light_subtitle">Gündüz</string>
+    <string name="theme_dark">Koyu Tema</string>
+    <string name="theme_dark_subtitle">Gece</string>
+    <string name="initial_tab_selection">Açılış Sekmesi</string>
+    <string name="tab_order_selection">Alt Sekme Sıralaması</string>
+    <string name="reset_defaults">Varsayılana Sıfırla</string>
+    <string name="developer_options">Geliştirici Araçları</string>
+    <string name="network_inspector">Ağ Trafiği Denetleyicisi</string>
+    <string name="network_inspector_subtitle">Ağ isteklerini, yanıtlarını ve sürelerini incele</string>
+    <string name="open_network_inspector">Ağ Çağrılarını Göster</string>
+    <string name="previo_catalog">Previo Bileşen Kataloğu</string>
+    <string name="previo_catalog_subtitle">Uygulama bileşen kataloğunu ve ekran önizlemelerini inceleyin</string>
+    <string name="open_previo_catalog">Kataloğu Aç</string>
+    <string name="nav_settings">Ayarlar</string>
+</resources>
