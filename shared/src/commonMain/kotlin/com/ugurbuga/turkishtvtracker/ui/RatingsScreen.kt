@@ -1,6 +1,7 @@
 package com.ugurbuga.turkishtvtracker.ui
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.*
@@ -553,23 +554,18 @@ fun RatingCard(
 
     val rankColor = when (entry.rank) {
         1 -> if (isDark) Color(0xFFF59E0B) else Color(0xFFD97706) // Primetime Gold
-        2 -> if (isDark) Color(0xFF64748B) else Color(0xFF475569) // Silver
-        3 -> if (isDark) Color(0xFFC2410C) else Color(0xFFB45309) // Bronze
+        2 -> if (isDark) Color(0xFFCBD5E1) else Color(0xFF78909C) // Radiant Platinum Silver
+        3 -> if (isDark) Color(0xFFF97316) else Color(0xFFC2410C) // Warm Bronze
         else -> MaterialTheme.colorScheme.surfaceContainerHighest
     }
 
     val rankTextColor = when (entry.rank) {
-        1, 2, 3 -> Color.White
+        1, 3 -> Color.White
+        2 -> if (isDark) Color(0xFF0F172A) else Color.White
         else -> MaterialTheme.colorScheme.onSurfaceVariant
     }
 
-    val cardBorder = when {
-        entry.rank == 1 -> BorderStroke(1.dp, MaterialTheme.colorScheme.tertiary.copy(alpha = if (isDark) 0.65f else 0.45f))
-        entry.rank == 2 -> BorderStroke(1.dp, MaterialTheme.colorScheme.outline)
-        entry.rank == 3 -> BorderStroke(1.dp, MaterialTheme.colorScheme.tertiary.copy(alpha = 0.35f))
-        matchedSeries != null -> BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.4f))
-        else -> BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f))
-    }
+    val cardBorder = BorderStroke(2.dp, rankColor)
 
     val isClickable = matchedSeries != null && onSeriesClick != null
 
@@ -592,18 +588,18 @@ fun RatingCard(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(10.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(12.dp)
+                .height(IntrinsicSize.Min)
+                .clip(RoundedCornerShape(4.dp)),
+            verticalAlignment = Alignment.CenterVertically
         ) {
-            // Leading Visual: Series Poster Image with Rank Overlay or Dedicated Rank Box
+            // Left Side Visual: Flush Poster Image (Top, Bottom, Left) matching Details Container Height
             val seriesCoverUrl = matchedSeries?.image?.takeIf { it.startsWith("http://") || it.startsWith("https://") }
             if (matchedSeries != null && seriesCoverUrl != null) {
                 Box(
                     modifier = Modifier
-                        .width(54.dp)
-                        .height(74.dp)
-                        .clip(RoundedCornerShape(4.dp))
+                        .width(68.dp)
+                        .fillMaxHeight()
+                        .clip(RoundedCornerShape(topStart = 4.dp, bottomStart = 4.dp))
                 ) {
                     AsyncImage(
                         model = seriesCoverUrl,
@@ -615,23 +611,25 @@ fun RatingCard(
                     // Rank Overlay Badge
                     Surface(
                         color = rankColor,
-                        shape = RoundedCornerShape(bottomEnd = 4.dp),
+                        shape = RoundedCornerShape(bottomEnd = 6.dp),
                         modifier = Modifier.align(Alignment.TopStart)
                     ) {
                         Text(
                             text = "#${entry.rank}",
-                            style = MaterialTheme.typography.labelSmall,
+                            style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.ExtraBold,
                             color = rankTextColor,
-                            modifier = Modifier.padding(horizontal = 4.dp, vertical = 2.dp)
+                            modifier = Modifier.padding(horizontal = 6.dp, vertical = 3.dp)
                         )
                     }
                 }
             } else {
                 Surface(
                     color = rankColor,
-                    shape = RoundedCornerShape(4.dp),
-                    modifier = Modifier.size(width = 54.dp, height = 74.dp)
+                    shape = RoundedCornerShape(topStart = 4.dp, bottomStart = 4.dp),
+                    modifier = Modifier
+                        .width(68.dp)
+                        .fillMaxHeight()
                 ) {
                     Box(
                         contentAlignment = Alignment.Center,
@@ -639,7 +637,7 @@ fun RatingCard(
                     ) {
                         Text(
                             text = "#${entry.rank}",
-                            style = MaterialTheme.typography.titleMedium,
+                            style = MaterialTheme.typography.headlineSmall,
                             fontWeight = FontWeight.ExtraBold,
                             color = rankTextColor
                         )
@@ -647,108 +645,144 @@ fun RatingCard(
                 }
             }
 
-            // Series Name, Channel, and Metadata Column (3-Line Layout)
-            Column(
-                modifier = Modifier.weight(1f),
-                verticalArrangement = Arrangement.spacedBy(5.dp)
+            // Details Container (Split into Left Column and Right Column)
+            Row(
+                modifier = Modifier
+                    .weight(1f)
+                    .padding(10.dp),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.Top
             ) {
-                // Line 1: Dizi adı
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
+                // Left Column: Lines 1-5 (Top to Bottom)
+                Column(
+                    modifier = Modifier.weight(1f),
+                    verticalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
+                    // 1. Satır: entry.name
                     Text(
                         text = entry.name,
                         style = MaterialTheme.typography.titleSmall,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onSurface,
                         maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.weight(1f)
+                        overflow = TextOverflow.Ellipsis
                     )
 
-                    if (isClickable) {
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Filled.ArrowForward,
-                            contentDescription = "Detay",
-                            tint = MaterialTheme.colorScheme.primary,
-                            modifier = Modifier
-                                .padding(start = 6.dp)
-                                .size(16.dp)
-                        )
-                    }
-                }
-
-                // Line 2: Kanal adı ve dizim tagi
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(6.dp)
-                ) {
-                    Surface(
-                        color = MaterialTheme.colorScheme.primaryContainer,
-                        shape = RoundedCornerShape(4.dp)
+                    // 2. Satır: entry.channel ve matchedSeries ise "Dizim" tagi
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(6.dp)
                     ) {
-                        Text(
-                            text = entry.channel,
-                            style = MaterialTheme.typography.labelSmall,
-                            fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.onPrimaryContainer,
-                            modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
-                        )
-                    }
-
-                    if (matchedSeries != null) {
                         Surface(
-                            color = MaterialTheme.colorScheme.secondaryContainer,
+                            color = MaterialTheme.colorScheme.primaryContainer,
                             shape = RoundedCornerShape(4.dp)
                         ) {
-                            Row(
-                                verticalAlignment = Alignment.CenterVertically,
-                                modifier = Modifier.padding(horizontal = 5.dp, vertical = 2.dp)
+                            Text(
+                                text = entry.channel,
+                                style = MaterialTheme.typography.labelSmall,
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.onPrimaryContainer,
+                                modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
+                            )
+                        }
+
+                        if (matchedSeries != null) {
+                            Surface(
+                                color = MaterialTheme.colorScheme.secondaryContainer,
+                                shape = RoundedCornerShape(4.dp)
                             ) {
-                                Icon(
-                                    imageVector = Icons.Filled.Bookmark,
-                                    contentDescription = null,
-                                    modifier = Modifier.size(10.dp),
-                                    tint = MaterialTheme.colorScheme.onSecondaryContainer
-                                )
-                                Spacer(modifier = Modifier.width(3.dp))
-                                Text(
-                                    text = stringResource(Res.string.my_series_tag),
-                                    style = MaterialTheme.typography.labelSmall,
-                                    fontWeight = FontWeight.SemiBold,
-                                    color = MaterialTheme.colorScheme.onSecondaryContainer
-                                )
+                                Row(
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    modifier = Modifier.padding(horizontal = 5.dp, vertical = 2.dp)
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Filled.Bookmark,
+                                        contentDescription = null,
+                                        modifier = Modifier.size(10.dp),
+                                        tint = MaterialTheme.colorScheme.onSecondaryContainer
+                                    )
+                                    Spacer(modifier = Modifier.width(3.dp))
+                                    Text(
+                                        text = stringResource(Res.string.my_series_tag),
+                                        style = MaterialTheme.typography.labelSmall,
+                                        fontWeight = FontWeight.SemiBold,
+                                        color = MaterialTheme.colorScheme.onSecondaryContainer
+                                    )
+                                }
                             }
                         }
                     }
-                }
 
-                // Line 3: Saat (left), Pay ve Reyting (right)
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.SpaceBetween
-                ) {
-                    // Left: Saat
-                    if (!entry.startTime.isNullOrBlank() && !entry.endTime.isNullOrBlank()) {
+                    // 3. Satır: Tarih (remote entry.date)
+                    val dateFormatted = formatDateWithDayName(entry.date ?: "")
+                    if (dateFormatted.isNotBlank()) {
                         Text(
-                            text = "${entry.startTime.take(5)} - ${entry.endTime.take(5)}",
+                            text = dateFormatted,
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis
                         )
-                    } else {
-                        Spacer(modifier = Modifier.width(1.dp))
                     }
 
-                    // Right: Pay ve Reyting
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(6.dp)
+                    // 4. Satır: Yayın Saati
+                    if (!entry.startTime.isNullOrBlank() && !entry.endTime.isNullOrBlank()) {
+                        Text(
+                            text = "${entry.startTime.take(5)} - ${entry.endTime.take(5)}",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.85f),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    }
+
+                    // 5. Satır: Prev Bilgisi
+                    val prevDateFormatted = formatPreviousDateLabel(entry.previousDate)
+                    val prevText = when {
+                        entry.previousRating != null && prevDateFormatted != null ->
+                            stringResource(Res.string.previous_rating_format, formatDecimal(entry.previousRating), prevDateFormatted)
+                        entry.previousRating != null ->
+                            stringResource(Res.string.previous_rating_simple, formatDecimal(entry.previousRating))
+                        prevDateFormatted != null -> prevDateFormatted
+                        else -> null
+                    }
+                    if (prevText != null) {
+                        Text(
+                            text = prevText,
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.75f),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    }
+                }
+
+                // Right Column: Top Arrow Icon, Bottom-to-Top Change Badge and Share/Rating
+                Column(
+                    horizontalAlignment = Alignment.End,
+                    verticalArrangement = Arrangement.SpaceBetween,
+                    modifier = Modifier
+                        .fillMaxHeight()
+                        .padding(start = 8.dp)
+                ) {
+                    // Sağ Üst Köşede İkon
+                    Box(modifier = Modifier.height(24.dp)) {
+                        if (isClickable) {
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Filled.ArrowForward,
+                                contentDescription = "Detay",
+                                tint = MaterialTheme.colorScheme.primary,
+                                modifier = Modifier.size(18.dp)
+                            )
+                        }
+                    }
+
+                    // Sağ Taraf: Pay (üstte) -> Reyting (ortada) -> Değişim Trend Rozeti (en altta)
+                    Column(
+                        horizontalAlignment = Alignment.End,
+                        verticalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
+                        // Pay (Share) Bilgisi
                         Text(
                             text = "%${formatDecimal(entry.share)} pay",
                             style = MaterialTheme.typography.labelSmall,
@@ -756,6 +790,7 @@ fun RatingCard(
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
 
+                        // Reyting Skoru
                         Surface(
                             color = MaterialTheme.colorScheme.primary,
                             shape = RoundedCornerShape(4.dp)
@@ -768,35 +803,8 @@ fun RatingCard(
                                 modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.5.dp)
                             )
                         }
-                    }
-                }
 
-                // Line 4: Önceki reyting / tarih & Reyting Değişim Trendi (varsa)
-                if (entry.previousRating != null || entry.ratingChange != null || !entry.previousDate.isNullOrBlank()) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.SpaceBetween
-                    ) {
-                        val prevDateFormatted = formatPreviousDateLabel(entry.previousDate)
-                        val prevText = when {
-                            entry.previousRating != null && prevDateFormatted != null ->
-                                stringResource(Res.string.previous_rating_format, formatDecimal(entry.previousRating), prevDateFormatted)
-                            entry.previousRating != null ->
-                                stringResource(Res.string.previous_rating_simple, formatDecimal(entry.previousRating))
-                            prevDateFormatted != null -> prevDateFormatted
-                            else -> ""
-                        }
-
-                        Text(
-                            text = prevText,
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.85f),
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                            modifier = Modifier.weight(1f, fill = false)
-                        )
-
+                        // Değişim (Değişim Trend Rozeti)
                         entry.ratingChange?.let { change ->
                             RatingChangeBadge(ratingChange = change)
                         }
@@ -842,43 +850,10 @@ private fun RatingChangeBadge(ratingChange: Double) {
     }
 }
 
-private fun formatPreviousDateLabel(dateStr: String?): String? {
-    if (dateStr.isNullOrBlank()) return null
+private fun formatDateWithDayName(dateStr: String): String {
+    if (dateStr.isBlank()) return ""
     val parts = dateStr.split("-")
     if (parts.size != 3) return dateStr
-    val month = when (parts[1]) {
-        "01" -> "Ocak"
-        "02" -> "Şubat"
-        "03" -> "Mart"
-        "04" -> "Nisan"
-        "05" -> "Mayıs"
-        "06" -> "Haziran"
-        "07" -> "Temmuz"
-        "08" -> "Ağustos"
-        "09" -> "Eylül"
-        "10" -> "Ekim"
-        "11" -> "Kasım"
-        "12" -> "Aralık"
-        else -> parts[1]
-    }
-    val day = parts[2].toIntOrNull()?.toString() ?: parts[2]
-    return "$day $month"
-}
-
-private fun formatDecimal(value: Double): String {
-    if (value <= 0.0) return "0.00"
-    val rounded = (value * 100).toLong()
-    val integerPart = rounded / 100
-    val decimalPart = (rounded % 100).toString().padStart(2, '0')
-    return "$integerPart.$decimalPart"
-}
-
-private fun formatDateLabel(date: String, ratingMode: RatingMode): String {
-    if (ratingMode == RatingMode.WEEKLY) {
-        return formatWeeklyDateRange(date)
-    }
-    val parts = date.split("-")
-    if (parts.size != 3) return date
     val year = parts[0]
     val month = when (parts[1]) {
         "01" -> "Ocak"
@@ -896,7 +871,45 @@ private fun formatDateLabel(date: String, ratingMode: RatingMode): String {
         else -> parts[1]
     }
     val day = parts[2].toIntOrNull()?.toString() ?: parts[2]
-    return "$day $month $year"
+
+    val dayOfWeekName = try {
+        val localDate = LocalDate.parse(dateStr)
+        when (localDate.dayOfWeek.name) {
+            "MONDAY" -> "Pazartesi"
+            "TUESDAY" -> "Salı"
+            "WEDNESDAY" -> "Çarşamba"
+            "THURSDAY" -> "Perşembe"
+            "FRIDAY" -> "Cuma"
+            "SATURDAY" -> "Cumartesi"
+            "SUNDAY" -> "Pazar"
+            else -> ""
+        }
+    } catch (_: Throwable) {
+        ""
+    }
+
+    val daySuffix = if (dayOfWeekName.isNotBlank()) " $dayOfWeekName" else ""
+    return "$day $month $year$daySuffix"
+}
+
+private fun formatPreviousDateLabel(dateStr: String?): String? {
+    if (dateStr.isNullOrBlank()) return null
+    return formatDateWithDayName(dateStr)
+}
+
+private fun formatDecimal(value: Double): String {
+    if (value <= 0.0) return "0.00"
+    val rounded = (value * 100).toLong()
+    val integerPart = rounded / 100
+    val decimalPart = (rounded % 100).toString().padStart(2, '0')
+    return "$integerPart.$decimalPart"
+}
+
+private fun formatDateLabel(date: String, ratingMode: RatingMode): String {
+    if (ratingMode == RatingMode.WEEKLY) {
+        return formatWeeklyDateRange(date)
+    }
+    return formatDateWithDayName(date)
 }
 
 fun formatWeeklyDateRange(sundayDateStr: String): String {
@@ -941,6 +954,78 @@ fun formatWeeklyDateRange(sundayDateStr: String): String {
     }
 }
 
+private val samplePreviewEntries = listOf(
+    RatingEntry(
+        rank = 1,
+        name = "OMUR USTA",
+        channel = "NOW",
+        startTime = "20:55:00",
+        endTime = "23:48:13",
+        rating = 9.01,
+        share = 22.81,
+        previousDate = "2026-12-13",
+        previousRating = 8.48,
+        ratingChange = 0.53
+    ),
+    RatingEntry(
+        rank = 2,
+        name = "DAHA 17",
+        channel = "KANAL D",
+        startTime = "20:59:47",
+        endTime = "24:17:08",
+        rating = 6.90,
+        share = 17.98,
+        previousDate = "2026-12-13",
+        previousRating = 7.03,
+        ratingChange = -0.13
+    ),
+    RatingEntry(
+        rank = 3,
+        name = "BAHAR",
+        channel = "SHOW TV",
+        startTime = "20:00:00",
+        endTime = "23:15:00",
+        rating = 5.75,
+        share = 14.50,
+        previousDate = "2026-12-13",
+        previousRating = 5.75,
+        ratingChange = 0.0
+    ),
+    RatingEntry(
+        rank = 4,
+        name = "GÖNÜL DAĞI",
+        channel = "TRT 1",
+        startTime = "20:00:00",
+        endTime = "23:30:00",
+        rating = 5.20,
+        share = 13.10,
+        previousDate = "2026-12-13",
+        previousRating = 4.80,
+        ratingChange = 0.40
+    ),
+    RatingEntry(
+        rank = 5,
+        name = "KIZILCIK ŞERBETİ",
+        channel = "SHOW TV",
+        startTime = "20:00:00",
+        endTime = "23:45:00",
+        rating = 4.80,
+        share = 11.90,
+        previousDate = "2026-12-13",
+        previousRating = 5.10,
+        ratingChange = -0.30
+    )
+)
+
+private val sampleMySeries = listOf(
+    SeriesItem(
+        name = "GÖNÜL DAĞI",
+        channel = "TRT 1",
+        day = "Cumartesi",
+        date = "2026-12-13"
+    )
+)
+
 @Preview(name = "[Screens] [1] [RatingsScreen] [Light Mode]")
 @Composable
 fun RatingsScreenLightPreview() {
@@ -948,16 +1033,14 @@ fun RatingsScreenLightPreview() {
         RatingsScreenContent(
             uiState = RatingsUiState.Success(
                 ratingMode = RatingMode.DAILY,
-                allDates = listOf("2023-05-23", "2023-05-22"),
-                visibleDates = listOf("2023-05-23", "2023-05-22"),
-                selectedDate = "2023-05-23",
+                allDates = listOf("2026-12-20", "2026-12-13"),
+                visibleDates = listOf("2026-12-20", "2026-12-13"),
+                selectedDate = "2026-12-20",
                 ratingResponse = null,
                 selectedAudience = "TOTAL",
-                audienceEntries = listOf(
-                    RatingEntry(rank = 1, name = "BEN BU CİHANA SIĞMAZAM", channel = "ATV", rating = 5.04, share = 13.36),
-                    RatingEntry(rank = 2, name = "ÜÇ KIZ KARDEŞ", channel = "KANAL D", rating = 4.74, share = 12.664099),
-                    RatingEntry(rank = 3, name = "AİLE", channel = "SHOW TV", rating = 4.29, share = 11.31)
-                )
+                audienceEntries = samplePreviewEntries,
+                mySeriesNames = setOf("GÖNÜL DAĞI"),
+                mySeriesItems = sampleMySeries
             )
         )
     }
@@ -969,16 +1052,15 @@ fun RatingsScreenDarkPreview() {
     TvTrackerTheme(darkTheme = true) {
         RatingsScreenContent(
             uiState = RatingsUiState.Success(
-                ratingMode = RatingMode.WEEKLY,
-                allDates = listOf("2026-11-08", "2026-11-01"),
-                visibleDates = listOf("2026-11-08", "2026-11-01"),
-                selectedDate = "2026-11-08",
+                ratingMode = RatingMode.DAILY,
+                allDates = listOf("2026-12-20", "2026-12-13"),
+                visibleDates = listOf("2026-12-20", "2026-12-13"),
+                selectedDate = "2026-12-20",
                 ratingResponse = null,
                 selectedAudience = "TOTAL",
-                audienceEntries = listOf(
-                    RatingEntry(rank = 1, name = "KIZILCIK ŞERBETİ", channel = "SHOW TV", rating = 7.84, share = 19.36),
-                    RatingEntry(rank = 2, name = "BAHAR", channel = "SHOW TV", rating = 6.74, share = 17.66)
-                )
+                audienceEntries = samplePreviewEntries,
+                mySeriesNames = setOf("GÖNÜL DAĞI"),
+                mySeriesItems = sampleMySeries
             )
         )
     }
@@ -994,16 +1076,14 @@ fun RatingsScreenWebBrowserLightPreview() {
         RatingsScreenContent(
             uiState = RatingsUiState.Success(
                 ratingMode = RatingMode.DAILY,
-                allDates = listOf("2023-05-23", "2023-05-22"),
-                visibleDates = listOf("2023-05-23", "2023-05-22"),
-                selectedDate = "2023-05-23",
+                allDates = listOf("2026-12-20", "2026-12-13"),
+                visibleDates = listOf("2026-12-20", "2026-12-13"),
+                selectedDate = "2026-12-20",
                 ratingResponse = null,
                 selectedAudience = "TOTAL",
-                audienceEntries = listOf(
-                    RatingEntry(rank = 1, name = "BEN BU CİHANA SIĞMAZAM", channel = "ATV", rating = 5.04, share = 13.36),
-                    RatingEntry(rank = 2, name = "ÜÇ KIZ KARDEŞ", channel = "KANAL D", rating = 4.74, share = 12.66),
-                    RatingEntry(rank = 3, name = "AİLE", channel = "SHOW TV", rating = 4.29, share = 11.31)
-                )
+                audienceEntries = samplePreviewEntries,
+                mySeriesNames = setOf("GÖNÜL DAĞI"),
+                mySeriesItems = sampleMySeries
             )
         )
     }
@@ -1018,16 +1098,15 @@ fun RatingsScreenWebBrowserDarkPreview() {
     TvTrackerTheme(darkTheme = true) {
         RatingsScreenContent(
             uiState = RatingsUiState.Success(
-                ratingMode = RatingMode.WEEKLY,
-                allDates = listOf("2026-11-08", "2026-11-01"),
-                visibleDates = listOf("2026-11-08", "2026-11-01"),
-                selectedDate = "2026-11-08",
+                ratingMode = RatingMode.DAILY,
+                allDates = listOf("2026-12-20", "2026-12-13"),
+                visibleDates = listOf("2026-12-20", "2026-12-13"),
+                selectedDate = "2026-12-20",
                 ratingResponse = null,
                 selectedAudience = "TOTAL",
-                audienceEntries = listOf(
-                    RatingEntry(rank = 1, name = "KIZILCIK ŞERBETİ", channel = "SHOW TV", rating = 7.84, share = 19.36),
-                    RatingEntry(rank = 2, name = "BAHAR", channel = "SHOW TV", rating = 6.74, share = 17.66)
-                )
+                audienceEntries = samplePreviewEntries,
+                mySeriesNames = setOf("GÖNÜL DAĞI"),
+                mySeriesItems = sampleMySeries
             )
         )
     }
