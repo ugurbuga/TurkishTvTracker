@@ -12,4 +12,10 @@
     <string name="share_score">Share: %1$.2f%%</string>
     <string name="rank_format">Rank #%1$d</string>
     <string name="nav_ratings">Ratings</string>
+    <string name="rating_change_up">▲ +%1$s</string>
+    <string name="rating_change_down">▼ %1$s</string>
+    <string name="rating_change_none">▶ 0.00</string>
+    <string name="previous_rating_format">Prev: %1$s (%2$s)</string>
+    <string name="previous_rating_simple">Prev: %1$s</string>
+    <string name="my_series_tag">My Series</string>
 </resources>

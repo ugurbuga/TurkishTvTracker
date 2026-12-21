@@ -12,4 +12,10 @@
     <string name="share_score">Pay: %1$.2f%%</string>
     <string name="rank_format">#%1$d Sıra</string>
     <string name="nav_ratings">Reytingler</string>
+    <string name="rating_change_up">▲ +%1$s</string>
+    <string name="rating_change_down">▼ %1$s</string>
+    <string name="rating_change_none">▶ 0.00</string>
+    <string name="previous_rating_format">Önceki: %1$s (%2$s)</string>
+    <string name="previous_rating_simple">Önceki: %1$s</string>
+    <string name="my_series_tag">Dizim</string>
 </resources>

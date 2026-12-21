@@ -51,5 +51,8 @@ data class RatingEntry(
     @SerialName("start_time") val startTime: String? = null,
     @SerialName("end_time") val endTime: String? = null,
     val rating: Double = 0.0,
-    val share: Double = 0.0
+    val share: Double = 0.0,
+    @SerialName("previous_date") val previousDate: String? = null,
+    @SerialName("previous_rating") val previousRating: Double? = null,
+    @SerialName("rating_change") val ratingChange: Double? = null
 )

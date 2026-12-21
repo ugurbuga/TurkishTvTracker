@@ -715,7 +715,7 @@ fun RatingCard(
                                 )
                                 Spacer(modifier = Modifier.width(3.dp))
                                 Text(
-                                    text = "Dizim",
+                                    text = stringResource(Res.string.my_series_tag),
                                     style = MaterialTheme.typography.labelSmall,
                                     fontWeight = FontWeight.SemiBold,
                                     color = MaterialTheme.colorScheme.onSecondaryContainer
@@ -770,9 +770,99 @@ fun RatingCard(
                         }
                     }
                 }
+
+                // Line 4: Önceki reyting / tarih & Reyting Değişim Trendi (varsa)
+                if (entry.previousRating != null || entry.ratingChange != null || !entry.previousDate.isNullOrBlank()) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        val prevDateFormatted = formatPreviousDateLabel(entry.previousDate)
+                        val prevText = when {
+                            entry.previousRating != null && prevDateFormatted != null ->
+                                stringResource(Res.string.previous_rating_format, formatDecimal(entry.previousRating), prevDateFormatted)
+                            entry.previousRating != null ->
+                                stringResource(Res.string.previous_rating_simple, formatDecimal(entry.previousRating))
+                            prevDateFormatted != null -> prevDateFormatted
+                            else -> ""
+                        }
+
+                        Text(
+                            text = prevText,
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.85f),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.weight(1f, fill = false)
+                        )
+
+                        entry.ratingChange?.let { change ->
+                            RatingChangeBadge(ratingChange = change)
+                        }
+                    }
+                }
             }
         }
     }
+}
+
+@Composable
+private fun RatingChangeBadge(ratingChange: Double) {
+    val isDark = isSystemInDarkTheme()
+    val (containerColor, textColor, textVal) = when {
+        ratingChange > 0.0 -> Triple(
+            if (isDark) Color(0xFF064E3B) else Color(0xFFDCFCE7),
+            if (isDark) Color(0xFF4ADE80) else Color(0xFF15803D),
+            stringResource(Res.string.rating_change_up, formatDecimal(ratingChange))
+        )
+        ratingChange < 0.0 -> Triple(
+            if (isDark) Color(0xFF7F1D1D) else Color(0xFFFEE2E2),
+            if (isDark) Color(0xFFF87171) else Color(0xFFB91C1C),
+            stringResource(Res.string.rating_change_down, formatDecimal(ratingChange.let { if (it < 0) -it else it }))
+        )
+        else -> Triple(
+            MaterialTheme.colorScheme.surfaceContainerHighest,
+            MaterialTheme.colorScheme.onSurfaceVariant,
+            stringResource(Res.string.rating_change_none)
+        )
+    }
+
+    Surface(
+        color = containerColor,
+        shape = RoundedCornerShape(4.dp)
+    ) {
+        Text(
+            text = textVal,
+            style = MaterialTheme.typography.labelSmall,
+            fontWeight = FontWeight.Bold,
+            color = textColor,
+            modifier = Modifier.padding(horizontal = 5.dp, vertical = 2.dp)
+        )
+    }
+}
+
+private fun formatPreviousDateLabel(dateStr: String?): String? {
+    if (dateStr.isNullOrBlank()) return null
+    val parts = dateStr.split("-")
+    if (parts.size != 3) return dateStr
+    val month = when (parts[1]) {
+        "01" -> "Ocak"
+        "02" -> "Şubat"
+        "03" -> "Mart"
+        "04" -> "Nisan"
+        "05" -> "Mayıs"
+        "06" -> "Haziran"
+        "07" -> "Temmuz"
+        "08" -> "Ağustos"
+        "09" -> "Eylül"
+        "10" -> "Ekim"
+        "11" -> "Kasım"
+        "12" -> "Aralık"
+        else -> parts[1]
+    }
+    val day = parts[2].toIntOrNull()?.toString() ?: parts[2]
+    return "$day $month"
 }
 
 private fun formatDecimal(value: Double): String {
