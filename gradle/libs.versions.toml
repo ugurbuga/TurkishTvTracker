@@ -55,8 +55,8 @@ signalr = "11.0.0"
 rxjava = "3.1.8"
 
 # --- Previo & Inspecto Tools ---
-previo = "1.0.0-alpha18"
-inspecto = "1.0.0-alpha21"
+previo = "1.0.0-alpha19"
+inspecto = "1.0.0-alpha23"
 
 # --- Build Plugins & Firebase / Ads ---
 buildConfig = "6.1.2"

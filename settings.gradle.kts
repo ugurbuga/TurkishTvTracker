@@ -59,16 +59,16 @@ include(":desktopApp")
 include(":shared")
 include(":webApp")
 
-includeBuild("../Previo") {
-    dependencySubstitution {
-        substitute(module("io.github.ugurbuga:previo-runtime")).using(project(":previo-runtime"))
-        substitute(module("io.github.ugurbuga:previo-processor")).using(project(":previo-processor"))
-    }
-}
-
-includeBuild("../Inspecto") {
-    dependencySubstitution {
-        substitute(module("io.github.ugurbuga:inspecto-core")).using(project(":inspecto-core"))
-        substitute(module("io.github.ugurbuga:inspecto-ktor")).using(project(":inspecto-ktor"))
-    }
-}
+//includeBuild("../Previo") {
+//    dependencySubstitution {
+//        substitute(module("io.github.ugurbuga:previo-runtime")).using(project(":previo-runtime"))
+//        substitute(module("io.github.ugurbuga:previo-processor")).using(project(":previo-processor"))
+//    }
+//}
+//
+//includeBuild("../Inspecto") {
+//    dependencySubstitution {
+//        substitute(module("io.github.ugurbuga:inspecto-core")).using(project(":inspecto-core"))
+//        substitute(module("io.github.ugurbuga:inspecto-ktor")).using(project(":inspecto-ktor"))
+//    }
+//}
