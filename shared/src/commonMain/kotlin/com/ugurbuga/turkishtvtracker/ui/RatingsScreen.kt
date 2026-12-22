@@ -62,7 +62,10 @@ fun RatingsScreen(
     isDarkTheme: Boolean = false,
     onThemeToggle: () -> Unit = {},
     reselectTrigger: Long = 0L,
-    viewModel: RatingsViewModel = viewModel { RatingsViewModel() }
+    initialRatingMode: RatingMode? = null,
+    viewModel: RatingsViewModel = viewModel {
+        RatingsViewModel(initialMode = initialRatingMode ?: RatingMode.DAILY)
+    }
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     var selectedSeries by rememberSaveable(stateSaver = seriesItemSaver) { mutableStateOf<SeriesItem?>(null) }

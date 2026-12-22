@@ -11,19 +11,20 @@ import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.minus
 
 class RatingsViewModel(
-    private val repository: SeriesRepository = SeriesRepository()
+    private val repository: SeriesRepository = SeriesRepository(),
+    initialMode: RatingMode = RatingMode.DAILY
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow<RatingsUiState>(RatingsUiState.Loading)
     val uiState: StateFlow<RatingsUiState> = _uiState.asStateFlow()
 
-    private var currentMode: RatingMode = RatingMode.DAILY
+    private var currentMode: RatingMode = initialMode
     private var cachedMySeriesNames: Set<String> = emptySet()
     private var cachedMySeriesItems: List<com.ugurbuga.turkishtvtracker.data.SeriesItem> = emptyList()
 
     init {
         fetchUserSeries()
-        loadRatings(RatingMode.DAILY)
+        loadRatings(initialMode)
     }
 
     private fun fetchUserSeries() {

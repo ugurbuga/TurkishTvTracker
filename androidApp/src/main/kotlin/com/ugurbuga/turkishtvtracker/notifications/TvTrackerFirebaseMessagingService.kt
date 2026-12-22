@@ -29,10 +29,17 @@ class TvTrackerFirebaseMessagingService : FirebaseMessagingService() {
             return
         }
 
-        val openAppIntent = PendingIntent.getActivity(
+        val notificationId = message.messageId?.hashCode()
+            ?: System.currentTimeMillis().toInt()
+        val openAppActivityIntent = Intent(this, MainActivity::class.java).apply {
+            PushNotifications.DATA_KEYS.forEach { key ->
+                message.data[key]?.let { value -> putExtra(key, value) }
+            }
+        }
+        val openAppPendingIntent = PendingIntent.getActivity(
             this,
-            0,
-            Intent(this, MainActivity::class.java),
+            notificationId,
+            openAppActivityIntent,
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
         val notification = NotificationCompat.Builder(this, PushNotifications.CHANNEL_ID)
@@ -40,9 +47,8 @@ class TvTrackerFirebaseMessagingService : FirebaseMessagingService() {
             .setContentTitle(title)
             .setContentText(body)
             .setAutoCancel(true)
-            .setContentIntent(openAppIntent)
+            .setContentIntent(openAppPendingIntent)
             .build()
-        val notificationId = message.messageId?.hashCode() ?: System.currentTimeMillis().toInt()
 
         getSystemService(android.app.NotificationManager::class.java)
             .notify(notificationId, notification)

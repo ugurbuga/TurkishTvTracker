@@ -46,6 +46,7 @@ import com.ugurbuga.previo.runtime.Previo
 import com.ugurbuga.previo.runtime.PrevioConfig
 import com.ugurbuga.previo.runtime.PrevioOverlay
 import com.ugurbuga.turkishtvtracker.domain.AppTabId
+import com.ugurbuga.turkishtvtracker.domain.RatingMode
 import com.ugurbuga.turkishtvtracker.domain.SettingsViewModel
 import com.ugurbuga.turkishtvtracker.domain.ThemeOption
 import com.ugurbuga.turkishtvtracker.ui.NewsScreen
@@ -70,6 +71,8 @@ import turkishtvtracker.shared.generated.resources.nav_settings
 
 @Composable
 fun App(
+    initialTab: AppTabId? = null,
+    initialRatingMode: RatingMode? = null,
     settingsViewModel: SettingsViewModel = viewModel { SettingsViewModel() }
 ) {
     setSingletonImageLoaderFactory { context ->
@@ -89,7 +92,9 @@ fun App(
         ThemeOption.DARK -> true
     }
 
-    var currentTab by rememberSaveable { mutableStateOf(userSettings.initialTab) }
+    var currentTab by rememberSaveable {
+        mutableStateOf(initialTab ?: userSettings.initialTab)
+    }
     var reselectTriggers by remember { mutableStateOf(mapOf<AppTabId, Long>()) }
 
     val saveableStateHolder = rememberSaveableStateHolder()
@@ -211,6 +216,7 @@ fun App(
                                 AppTabId.RATINGS -> {
                                     RatingsScreen(
                                         isDarkTheme = isDarkTheme,
+                                        initialRatingMode = initialRatingMode,
                                         onThemeToggle = {
                                             val nextTheme =
                                                 if (isDarkTheme) ThemeOption.LIGHT else ThemeOption.DARK

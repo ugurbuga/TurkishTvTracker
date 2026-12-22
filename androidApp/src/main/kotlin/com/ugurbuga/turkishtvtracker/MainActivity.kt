@@ -30,9 +30,13 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
 
         setupPushNotifications()
+        val navigationRequest = PushNotifications.navigationRequest(intent)
 
         setContent {
-            App()
+            App(
+                initialTab = navigationRequest?.tab,
+                initialRatingMode = navigationRequest?.ratingMode
+            )
         }
     }
 
