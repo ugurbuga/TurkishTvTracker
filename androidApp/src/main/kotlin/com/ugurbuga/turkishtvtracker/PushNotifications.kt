@@ -10,12 +10,14 @@ internal object PushNotifications {
     const val DAILY_RATING_KEY = "daily_rating"
     const val WEEKLY_RATING_KEY = "weekly_rating"
     const val DAILY_SERIES_KEY = "daily_series"
+    const val WEEKLY_CALENDAR_KEY = "weekly_calendar"
     const val DATE_KEY = "date"
 
     val DATA_KEYS = listOf(
         DAILY_RATING_KEY,
         WEEKLY_RATING_KEY,
         DAILY_SERIES_KEY,
+        WEEKLY_CALENDAR_KEY,
         DATE_KEY
     )
 
@@ -31,7 +33,8 @@ internal object PushNotifications {
                 ratingMode = RatingMode.WEEKLY
             )
 
-            data[DAILY_SERIES_KEY] == "true" -> PushNavigationRequest(
+            data[DAILY_SERIES_KEY] == "true" ||
+                data[WEEKLY_CALENDAR_KEY] == "true" -> PushNavigationRequest(
                 tab = AppTabId.SCHEDULE
             )
 

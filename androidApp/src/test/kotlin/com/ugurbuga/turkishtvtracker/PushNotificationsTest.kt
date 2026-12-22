@@ -34,6 +34,16 @@ class PushNotificationsTest {
     }
 
     @Test
+    fun weeklyCalendarOpensSchedule() {
+        assertEquals(
+            PushNavigationRequest(AppTabId.SCHEDULE),
+            PushNotifications.navigationRequest(
+                mapOf("weekly_calendar" to "true", "date" to "2026-12-22")
+            )
+        )
+    }
+
+    @Test
     fun unknownDataDoesNotRequestNavigation() {
         assertNull(PushNotifications.navigationRequest(mapOf("other" to "true")))
     }
