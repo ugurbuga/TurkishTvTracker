@@ -588,17 +588,15 @@ fun RatingCard(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(IntrinsicSize.Min)
                 .clip(RoundedCornerShape(4.dp)),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            // Left Side Visual: Flush Poster Image (Top, Bottom, Left) matching Details Container Height
+            // Left Side Visual: Fixed 72.dp x 108.dp Poster Image Box
             val seriesCoverUrl = matchedSeries?.image?.takeIf { it.startsWith("http://") || it.startsWith("https://") }
             if (matchedSeries != null && seriesCoverUrl != null) {
                 Box(
                     modifier = Modifier
-                        .width(68.dp)
-                        .fillMaxHeight()
+                        .size(width = 72.dp, height = 108.dp)
                         .clip(RoundedCornerShape(topStart = 4.dp, bottomStart = 4.dp))
                 ) {
                     AsyncImage(
@@ -627,9 +625,7 @@ fun RatingCard(
                 Surface(
                     color = rankColor,
                     shape = RoundedCornerShape(topStart = 4.dp, bottomStart = 4.dp),
-                    modifier = Modifier
-                        .width(68.dp)
-                        .fillMaxHeight()
+                    modifier = Modifier.size(width = 72.dp, height = 108.dp)
                 ) {
                     Box(
                         contentAlignment = Alignment.Center,
